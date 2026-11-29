@@ -1,20 +1,21 @@
 {
-  "deutsch": "Kohlmeise",
-  "latein": "Parus major",
-  "zuletzt": "2026-11-21",
-  "tafel": "File:The birds of Europe (1837) (14771793513).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14771793513).jpg",
+  "deutsch": "Weißwangengans",
+  "latein": "Branta leucopsis",
+  "zuletzt": "2026-11-23",
+  "tafel": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 291) (6058922287).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands,_nach_einigen_Erfahrungen_entworfen_(Taf._291)_(6058922287).jpg",
   "bewertung": {
-    "farbe": 0.51,
-    "detail": 0.268,
-    "fuellung": 0.711,
-    "inseln": 1,
-    "gesamt": 19.21
+    "detail": 0.296,
+    "farbe": 0.334,
+    "fuellung": 0.851,
+    "gesamt": 14.95,
+    "inseln": 1
   },
-  "stand": "28.11. 15:13 Uhr",
-  "vogel_am": "2026-11-28",
-  "slot": "2026-11-28 15",
+  "stand": "29.11. 03:13 Uhr",
+  "vogel_am": "2026-11-29",
+  "slot": "2026-11-29 03",
   "verlauf": [
+    "Branta leucopsis",
     "Parus major",
     "Ardea cinerea",
     "Corvus frugilegus",
@@ -33,7 +34,6 @@
     "Columba palumbus",
     "Alcedo atthis",
     "Anas crecca",
-    "Haliaeetus albicilla",
-    "Spatula clypeata"
+    "Haliaeetus albicilla"
   ]
 }
