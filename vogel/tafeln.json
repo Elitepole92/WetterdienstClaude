@@ -1292,6 +1292,72 @@
     ],
     "werk": "Thorburn"
   },
+  "Dendrocopos major": {
+    "bewertung": {
+      "detail": 0.279,
+      "farbe": 0.608,
+      "fuellung": 0.726,
+      "gesamt": 21.18,
+      "inseln": 1
+    },
+    "datei": "File:British birds (1915) (19795674093).jpg",
+    "jahr": 1915,
+    "kuenstler": "Thorburn, Archibald, 1860-1935",
+    "punkte": 9,
+    "seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795674093).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/British_birds_%281915%29_%2819795674093%29.jpg/1280px-British_birds_%281915%29_%2819795674093%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "verglichen": [
+      {
+        "datei": "File:Dendrocopos major 1876.jpg",
+        "detail": 0.284,
+        "farbe": 0.402,
+        "fuellung": 0.712,
+        "gesamt": 17.82,
+        "inseln": 1
+      },
+      {
+        "datei": "File:A history of the birds of Europe (Pl. 688) (7135328887).jpg",
+        "detail": 0.293,
+        "farbe": 0.271,
+        "fuellung": 0.711,
+        "gesamt": 14.05,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Greater Spotted Woodpecker - Henry Dresser -Birds of Europe. Image - John G. Keulemans.jpg",
+        "detail": 0.295,
+        "farbe": 0.442,
+        "fuellung": 0.539,
+        "gesamt": 15.38,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Keulemans Onze vogels 3 16.jpg",
+        "detail": 0.291,
+        "farbe": 0.427,
+        "fuellung": 0.731,
+        "gesamt": 17.45,
+        "inseln": 1
+      },
+      {
+        "datei": "File:British birds (1915) (19795674093).jpg",
+        "detail": 0.279,
+        "farbe": 0.608,
+        "fuellung": 0.726,
+        "gesamt": 21.18,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Birds beneficial to agriculture (8404533263).jpg",
+        "detail": 0.275,
+        "farbe": 0.389,
+        "fuellung": 0.905,
+        "gesamt": 18.02,
+        "inseln": 1
+      }
+    ],
+    "werk": "Thorburn"
+  },
   "Erithacus rubecula": {
     "bewertung": {
       "detail": 0.262,

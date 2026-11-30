@@ -1,20 +1,21 @@
 {
-  "deutsch": "Weißwangengans",
-  "latein": "Branta leucopsis",
-  "zuletzt": "2026-11-23",
-  "tafel": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 291) (6058922287).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands,_nach_einigen_Erfahrungen_entworfen_(Taf._291)_(6058922287).jpg",
+  "deutsch": "Buntspecht",
+  "latein": "Dendrocopos major",
+  "zuletzt": "2026-11-26",
+  "tafel": "File:British birds (1915) (19795674093).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795674093).jpg",
   "bewertung": {
-    "detail": 0.296,
-    "farbe": 0.334,
-    "fuellung": 0.851,
-    "gesamt": 14.95,
-    "inseln": 1
+    "farbe": 0.608,
+    "detail": 0.279,
+    "fuellung": 0.726,
+    "inseln": 1,
+    "gesamt": 21.18
   },
-  "stand": "29.11. 15:13 Uhr",
-  "vogel_am": "2026-11-29",
-  "slot": "2026-11-29 15",
+  "stand": "30.11. 03:13 Uhr",
+  "vogel_am": "2026-11-30",
+  "slot": "2026-11-30 03",
   "verlauf": [
+    "Dendrocopos major",
     "Branta leucopsis",
     "Parus major",
     "Ardea cinerea",
@@ -33,7 +34,6 @@
     "Cyanistes caeruleus",
     "Columba palumbus",
     "Alcedo atthis",
-    "Anas crecca",
-    "Haliaeetus albicilla"
+    "Anas crecca"
   ]
 }
