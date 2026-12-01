@@ -1,20 +1,21 @@
 {
-  "deutsch": "Buntspecht",
-  "latein": "Dendrocopos major",
+  "deutsch": "Silbermöwe",
+  "latein": "Larus argentatus",
   "zuletzt": "2026-11-26",
-  "tafel": "File:British birds (1915) (19795674093).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795674093).jpg",
+  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (Plate XXIII) (20132195059).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(Plate_XXIII)_(20132195059).jpg",
   "bewertung": {
-    "farbe": 0.608,
-    "detail": 0.279,
-    "fuellung": 0.726,
-    "inseln": 1,
-    "gesamt": 21.18
+    "detail": 0.232,
+    "farbe": 0.673,
+    "fuellung": 0.434,
+    "gesamt": 19.69,
+    "inseln": 1
   },
-  "stand": "30.11. 15:15 Uhr",
-  "vogel_am": "2026-11-30",
-  "slot": "2026-11-30 15",
+  "stand": "01.12. 03:13 Uhr",
+  "vogel_am": "2026-12-01",
+  "slot": "2026-12-01 03",
   "verlauf": [
+    "Larus argentatus",
     "Dendrocopos major",
     "Branta leucopsis",
     "Parus major",
@@ -33,7 +34,6 @@
     "Astur gentilis",
     "Cyanistes caeruleus",
     "Columba palumbus",
-    "Alcedo atthis",
-    "Anas crecca"
+    "Alcedo atthis"
   ]
 }
