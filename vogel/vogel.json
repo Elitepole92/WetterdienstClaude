@@ -1,20 +1,21 @@
 {
-  "deutsch": "Silbermöwe",
-  "latein": "Larus argentatus",
+  "deutsch": "Schellente",
+  "latein": "Bucephala clangula",
   "zuletzt": "2026-11-26",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (Plate XXIII) (20132195059).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(Plate_XXIII)_(20132195059).jpg",
+  "tafel": "File:British birds (1915) (20228695028).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(20228695028).jpg",
   "bewertung": {
-    "detail": 0.232,
-    "farbe": 0.673,
-    "fuellung": 0.434,
-    "gesamt": 19.69,
-    "inseln": 1
+    "detail": 0.238,
+    "farbe": 0.649,
+    "fuellung": 0.883,
+    "gesamt": 21.51,
+    "inseln": 2
   },
-  "stand": "01.12. 15:14 Uhr",
-  "vogel_am": "2026-12-01",
-  "slot": "2026-12-01 15",
+  "stand": "02.12. 03:13 Uhr",
+  "vogel_am": "2026-12-02",
+  "slot": "2026-12-02 03",
   "verlauf": [
+    "Bucephala clangula",
     "Larus argentatus",
     "Dendrocopos major",
     "Branta leucopsis",
@@ -33,7 +34,6 @@
     "Gallinula chloropus",
     "Astur gentilis",
     "Cyanistes caeruleus",
-    "Columba palumbus",
-    "Alcedo atthis"
+    "Columba palumbus"
   ]
 }
