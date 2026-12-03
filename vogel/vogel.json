@@ -1,20 +1,21 @@
 {
-  "deutsch": "Schellente",
-  "latein": "Bucephala clangula",
+  "deutsch": "Turmfalke",
+  "latein": "Falco tinnunculus",
   "zuletzt": "2026-11-26",
-  "tafel": "File:British birds (1915) (20228695028).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(20228695028).jpg",
+  "tafel": "File:FalcoKeulemans.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:FalcoKeulemans.jpg",
   "bewertung": {
-    "detail": 0.238,
-    "farbe": 0.649,
-    "fuellung": 0.883,
-    "gesamt": 21.51,
-    "inseln": 2
+    "detail": 0.293,
+    "farbe": 0.586,
+    "fuellung": 0.992,
+    "gesamt": 23.72,
+    "inseln": 1
   },
-  "stand": "02.12. 15:13 Uhr",
-  "vogel_am": "2026-12-02",
-  "slot": "2026-12-02 15",
+  "stand": "03.12. 03:13 Uhr",
+  "vogel_am": "2026-12-03",
+  "slot": "2026-12-03 03",
   "verlauf": [
+    "Falco tinnunculus",
     "Bucephala clangula",
     "Larus argentatus",
     "Dendrocopos major",
@@ -33,7 +34,6 @@
     "Aegithalos caudatus",
     "Gallinula chloropus",
     "Astur gentilis",
-    "Cyanistes caeruleus",
-    "Columba palumbus"
+    "Cyanistes caeruleus"
   ]
 }
