@@ -1,20 +1,21 @@
 {
-  "deutsch": "Turmfalke",
-  "latein": "Falco tinnunculus",
-  "zuletzt": "2026-11-26",
-  "tafel": "File:FalcoKeulemans.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:FalcoKeulemans.jpg",
+  "deutsch": "Sommergoldhähnchen",
+  "latein": "Regulus ignicapilla",
+  "zuletzt": "2026-12-01",
+  "tafel": "File:Naumann (II. 15) (8090122609).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Naumann_(II._15)_(8090122609).jpg",
   "bewertung": {
-    "detail": 0.293,
-    "farbe": 0.586,
-    "fuellung": 0.992,
-    "gesamt": 23.72,
+    "detail": 0.276,
+    "farbe": 0.857,
+    "fuellung": 0.894,
+    "gesamt": 26.24,
     "inseln": 1
   },
-  "stand": "03.12. 15:13 Uhr",
-  "vogel_am": "2026-12-03",
-  "slot": "2026-12-03 15",
+  "stand": "04.12. 03:13 Uhr",
+  "vogel_am": "2026-12-04",
+  "slot": "2026-12-04 03",
   "verlauf": [
+    "Regulus ignicapilla",
     "Falco tinnunculus",
     "Bucephala clangula",
     "Larus argentatus",
@@ -33,7 +34,6 @@
     "Garrulus glandarius",
     "Aegithalos caudatus",
     "Gallinula chloropus",
-    "Astur gentilis",
-    "Cyanistes caeruleus"
+    "Astur gentilis"
   ]
 }
