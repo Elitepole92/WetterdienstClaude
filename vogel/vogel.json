@@ -1,20 +1,21 @@
 {
-  "deutsch": "Sommergoldhähnchen",
-  "latein": "Regulus ignicapilla",
+  "deutsch": "Stieglitz",
+  "latein": "Carduelis carduelis",
   "zuletzt": "2026-12-01",
-  "tafel": "File:Naumann (II. 15) (8090122609).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Naumann_(II._15)_(8090122609).jpg",
+  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10560209065).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10560209065).jpg",
   "bewertung": {
-    "detail": 0.276,
-    "farbe": 0.857,
-    "fuellung": 0.894,
-    "gesamt": 26.24,
-    "inseln": 1
+    "farbe": 0.761,
+    "detail": 0.303,
+    "fuellung": 0.792,
+    "inseln": 1,
+    "gesamt": 24.67
   },
-  "stand": "04.12. 15:12 Uhr",
-  "vogel_am": "2026-12-04",
-  "slot": "2026-12-04 15",
+  "stand": "05.12. 03:12 Uhr",
+  "vogel_am": "2026-12-05",
+  "slot": "2026-12-05 03",
   "verlauf": [
+    "Carduelis carduelis",
     "Regulus ignicapilla",
     "Falco tinnunculus",
     "Bucephala clangula",
@@ -33,7 +34,6 @@
     "Picus viridis",
     "Garrulus glandarius",
     "Aegithalos caudatus",
-    "Gallinula chloropus",
-    "Astur gentilis"
+    "Gallinula chloropus"
   ]
 }

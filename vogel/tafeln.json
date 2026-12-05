@@ -936,6 +936,72 @@
     ],
     "werk": "Thorburn"
   },
+  "Carduelis carduelis": {
+    "bewertung": {
+      "detail": 0.303,
+      "farbe": 0.761,
+      "fuellung": 0.792,
+      "gesamt": 24.67,
+      "inseln": 1
+    },
+    "datei": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10560209065).jpg",
+    "jahr": 1885,
+    "kuenstler": "Keulemans, J. G.; Lilford, Thomas Littleton Powys; Newton, Alfred; Salvin, Osbert; Thorburn, Archibald",
+    "punkte": 9,
+    "seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10560209065).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_%2810560209065%29.jpg/1280px-Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_%2810560209065%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "verglichen": [
+      {
+        "datei": "File:Carduelis carduelis 1869.jpg",
+        "detail": 0.248,
+        "farbe": 0.299,
+        "fuellung": 0.715,
+        "gesamt": 16.34,
+        "inseln": 1
+      },
+      {
+        "datei": "File:BirdsAsiaJohnGoVGoul 0076.jpg",
+        "detail": 0.329,
+        "farbe": 0.464,
+        "fuellung": 0.561,
+        "gesamt": 15.57,
+        "inseln": 1
+      },
+      {
+        "datei": "File:The birds of Europe (1837) (14565320188).jpg",
+        "detail": 0.319,
+        "farbe": 0.424,
+        "fuellung": 0.861,
+        "gesamt": 18.52,
+        "inseln": 1
+      },
+      {
+        "datei": "File:A history of the birds of Europe (Pl. 670) (7135320309).jpg",
+        "detail": 0.292,
+        "farbe": 0.35,
+        "fuellung": 0.486,
+        "gesamt": 12.96,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10560209065).jpg",
+        "detail": 0.303,
+        "farbe": 0.761,
+        "fuellung": 0.792,
+        "gesamt": 24.67,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Keulemans Onze vogels 1 34.jpg",
+        "detail": 0.25,
+        "farbe": 0.304,
+        "fuellung": 0.705,
+        "gesamt": 15.29,
+        "inseln": 1
+      }
+    ],
+    "werk": "Keulemans"
+  },
   "Chroicocephalus ridibundus": {
     "bewertung": {
       "detail": 0.2,
