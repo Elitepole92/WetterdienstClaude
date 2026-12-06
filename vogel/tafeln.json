@@ -3011,5 +3011,71 @@
     ],
     "werk": "Gould"
   },
+  "Tyto alba": {
+    "bewertung": {
+      "detail": 0.314,
+      "farbe": 0.762,
+      "fuellung": 0.727,
+      "gesamt": 23.76,
+      "inseln": 1
+    },
+    "datei": "File:StrixFlammeaKeulemans.jpg",
+    "jahr": 1875,
+    "kuenstler": "John Gerrard Keulemans",
+    "punkte": 9,
+    "seite": "https://commons.wikimedia.org/wiki/File:StrixFlammeaKeulemans.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/StrixFlammeaKeulemans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "verglichen": [
+      {
+        "datei": "File:GouldBirdsEuropeIBarn Owl.jpg",
+        "detail": 0.327,
+        "farbe": 0.383,
+        "fuellung": 0.781,
+        "gesamt": 16.63,
+        "inseln": 1
+      },
+      {
+        "datei": "File:StrixIndicaGould.jpg",
+        "detail": 0.347,
+        "farbe": 0.611,
+        "fuellung": 0.931,
+        "gesamt": 22.69,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Strix Flammea.jpg",
+        "detail": 0.308,
+        "farbe": 0.529,
+        "fuellung": 0.771,
+        "gesamt": 19.72,
+        "inseln": 1
+      },
+      {
+        "datei": "File:AsioFlammeusKeulemans.jpg",
+        "detail": 0.356,
+        "farbe": 0.599,
+        "fuellung": 0.811,
+        "gesamt": 20.88,
+        "inseln": 1
+      },
+      {
+        "datei": "File:StrixFlammeaKeulemans.jpg",
+        "detail": 0.314,
+        "farbe": 0.762,
+        "fuellung": 0.727,
+        "gesamt": 23.76,
+        "inseln": 1
+      },
+      {
+        "datei": "File:A naturalist's sketch book (Plate 14) BHL46157797.jpg",
+        "detail": 0.193,
+        "farbe": 0.461,
+        "fuellung": 0.89,
+        "gesamt": 21.5,
+        "inseln": 1
+      }
+    ],
+    "werk": "Keulemans"
+  },
   "_version": 4
 }

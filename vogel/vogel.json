@@ -1,20 +1,21 @@
 {
-  "deutsch": "Stieglitz",
-  "latein": "Carduelis carduelis",
+  "deutsch": "Schleiereule",
+  "latein": "Tyto alba",
   "zuletzt": "2026-12-01",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10560209065).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10560209065).jpg",
+  "tafel": "File:StrixFlammeaKeulemans.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:StrixFlammeaKeulemans.jpg",
   "bewertung": {
-    "farbe": 0.761,
-    "detail": 0.303,
-    "fuellung": 0.792,
+    "farbe": 0.762,
+    "detail": 0.314,
+    "fuellung": 0.727,
     "inseln": 1,
-    "gesamt": 24.67
+    "gesamt": 23.76
   },
-  "stand": "05.12. 15:12 Uhr",
-  "vogel_am": "2026-12-05",
-  "slot": "2026-12-05 15",
+  "stand": "06.12. 03:12 Uhr",
+  "vogel_am": "2026-12-06",
+  "slot": "2026-12-06 03",
   "verlauf": [
+    "Tyto alba",
     "Carduelis carduelis",
     "Regulus ignicapilla",
     "Falco tinnunculus",
@@ -33,7 +34,6 @@
     "Turdus iliacus",
     "Picus viridis",
     "Garrulus glandarius",
-    "Aegithalos caudatus",
-    "Gallinula chloropus"
+    "Aegithalos caudatus"
   ]
 }
