@@ -1,20 +1,21 @@
 {
-  "deutsch": "Schleiereule",
-  "latein": "Tyto alba",
+  "deutsch": "Raubwürger",
+  "latein": "Lanius excubitor",
   "zuletzt": "2026-12-01",
-  "tafel": "File:StrixFlammeaKeulemans.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:StrixFlammeaKeulemans.jpg",
+  "tafel": "File:A history of the birds of Europe (Pl. 667) (7135319281).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:A_history_of_the_birds_of_Europe_(Pl._667)_(7135319281).jpg",
   "bewertung": {
-    "farbe": 0.762,
-    "detail": 0.314,
-    "fuellung": 0.727,
-    "inseln": 1,
-    "gesamt": 23.76
+    "detail": 0.338,
+    "farbe": 0.404,
+    "fuellung": 0.585,
+    "gesamt": 14.54,
+    "inseln": 1
   },
-  "stand": "06.12. 15:13 Uhr",
-  "vogel_am": "2026-12-06",
-  "slot": "2026-12-06 15",
+  "stand": "07.12. 03:13 Uhr",
+  "vogel_am": "2026-12-07",
+  "slot": "2026-12-07 03",
   "verlauf": [
+    "Lanius excubitor",
     "Tyto alba",
     "Carduelis carduelis",
     "Regulus ignicapilla",
@@ -33,7 +34,6 @@
     "Fulica atra",
     "Turdus iliacus",
     "Picus viridis",
-    "Garrulus glandarius",
-    "Aegithalos caudatus"
+    "Garrulus glandarius"
   ]
 }
