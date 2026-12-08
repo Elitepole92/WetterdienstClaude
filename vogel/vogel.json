@@ -1,20 +1,21 @@
 {
-  "deutsch": "Raubwürger",
-  "latein": "Lanius excubitor",
+  "deutsch": "Ringeltaube",
+  "latein": "Columba palumbus",
   "zuletzt": "2026-12-01",
-  "tafel": "File:A history of the birds of Europe (Pl. 667) (7135319281).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:A_history_of_the_birds_of_Europe_(Pl._667)_(7135319281).jpg",
+  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (19902583990).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(19902583990).jpg",
   "bewertung": {
-    "detail": 0.338,
-    "farbe": 0.404,
-    "fuellung": 0.585,
-    "gesamt": 14.54,
+    "detail": 0.264,
+    "farbe": 0.636,
+    "fuellung": 0.751,
+    "gesamt": 22.28,
     "inseln": 1
   },
-  "stand": "07.12. 15:12 Uhr",
-  "vogel_am": "2026-12-07",
-  "slot": "2026-12-07 15",
+  "stand": "08.12. 03:12 Uhr",
+  "vogel_am": "2026-12-08",
+  "slot": "2026-12-08 03",
   "verlauf": [
+    "Columba palumbus",
     "Lanius excubitor",
     "Tyto alba",
     "Carduelis carduelis",
@@ -33,7 +34,6 @@
     "Buteo buteo",
     "Fulica atra",
     "Turdus iliacus",
-    "Picus viridis",
-    "Garrulus glandarius"
+    "Picus viridis"
   ]
 }
