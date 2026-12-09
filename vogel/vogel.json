@@ -1,20 +1,21 @@
 {
-  "deutsch": "Ringeltaube",
-  "latein": "Columba palumbus",
-  "zuletzt": "2026-12-01",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (19902583990).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(19902583990).jpg",
+  "deutsch": "Gänsesäger",
+  "latein": "Mergus merganser",
+  "zuletzt": "2026-12-05",
+  "tafel": "File:British birds (1915) (19795738833).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795738833).jpg",
   "bewertung": {
-    "detail": 0.264,
-    "farbe": 0.636,
-    "fuellung": 0.751,
-    "gesamt": 22.28,
+    "detail": 0.221,
+    "farbe": 0.435,
+    "fuellung": 0.78,
+    "gesamt": 19.25,
     "inseln": 1
   },
-  "stand": "08.12. 15:12 Uhr",
-  "vogel_am": "2026-12-08",
-  "slot": "2026-12-08 15",
+  "stand": "09.12. 06:55 Uhr",
+  "vogel_am": "2026-12-09",
+  "slot": "2026-12-09 03",
   "verlauf": [
+    "Mergus merganser",
     "Columba palumbus",
     "Lanius excubitor",
     "Tyto alba",
@@ -33,7 +34,6 @@
     "Turdus merula",
     "Buteo buteo",
     "Fulica atra",
-    "Turdus iliacus",
-    "Picus viridis"
+    "Turdus iliacus"
   ]
 }
