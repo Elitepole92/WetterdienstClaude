@@ -1002,6 +1002,64 @@
     ],
     "werk": "Keulemans"
   },
+  "Chloris chloris": {
+    "bewertung": {
+      "detail": 0.26,
+      "farbe": 0.722,
+      "fuellung": 0.836,
+      "gesamt": 23.07,
+      "inseln": 1
+    },
+    "datei": "File:C chloris m nivalis naumann.jpg",
+    "jahr": 1905,
+    "kuenstler": "Johann Friedrich Naumann",
+    "punkte": 5,
+    "seite": "https://commons.wikimedia.org/wiki/File:C_chloris_m_nivalis_naumann.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/C_chloris_m_nivalis_naumann.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "verglichen": [
+      {
+        "datei": "File:Chloris chloris 1869.jpg",
+        "detail": 0.325,
+        "farbe": 0.561,
+        "fuellung": 0.576,
+        "gesamt": 18.75,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Keulemans Onze vogels 1 35.jpg",
+        "detail": 0.344,
+        "farbe": 0.525,
+        "fuellung": 0.561,
+        "gesamt": 16.56,
+        "inseln": 1
+      },
+      {
+        "datei": "File:British birds (1915) (20408013102).jpg",
+        "detail": 0.253,
+        "farbe": 0.626,
+        "fuellung": 0.725,
+        "gesamt": 15.92,
+        "inseln": 3
+      },
+      {
+        "datei": "File:British birds - (20167733250).jpg",
+        "detail": 0.248,
+        "farbe": 0.62,
+        "fuellung": 0.713,
+        "gesamt": 15.74,
+        "inseln": 3
+      },
+      {
+        "datei": "File:C chloris m nivalis naumann.jpg",
+        "detail": 0.26,
+        "farbe": 0.722,
+        "fuellung": 0.836,
+        "gesamt": 23.07,
+        "inseln": 1
+      }
+    ],
+    "werk": "Naumann"
+  },
   "Chroicocephalus ridibundus": {
     "bewertung": {
       "detail": 0.2,
