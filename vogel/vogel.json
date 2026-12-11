@@ -1,20 +1,21 @@
 {
-  "deutsch": "Grünfink",
-  "latein": "Chloris chloris",
+  "deutsch": "Türkentaube",
+  "latein": "Streptopelia decaocto",
   "zuletzt": "2026-12-05",
-  "tafel": "File:C chloris m nivalis naumann.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:C_chloris_m_nivalis_naumann.jpg",
+  "tafel": "File:TurturStoliczkaeKeulemans.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:TurturStoliczkaeKeulemans.jpg",
   "bewertung": {
-    "farbe": 0.722,
-    "detail": 0.26,
-    "fuellung": 0.836,
+    "farbe": 0.424,
+    "detail": 0.343,
+    "fuellung": 0.686,
     "inseln": 1,
-    "gesamt": 23.07
+    "gesamt": 16.08
   },
-  "stand": "10.12. 15:12 Uhr",
-  "vogel_am": "2026-12-10",
-  "slot": "2026-12-10 15",
+  "stand": "11.12. 03:12 Uhr",
+  "vogel_am": "2026-12-11",
+  "slot": "2026-12-11 03",
   "verlauf": [
+    "Streptopelia decaocto",
     "Chloris chloris",
     "Mergus merganser",
     "Columba palumbus",
@@ -33,7 +34,6 @@
     "Corvus corone",
     "Actitis hypoleucos",
     "Turdus merula",
-    "Buteo buteo",
-    "Fulica atra"
+    "Buteo buteo"
   ]
 }

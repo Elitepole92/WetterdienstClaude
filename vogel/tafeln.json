@@ -2895,6 +2895,32 @@
     ],
     "werk": "Thorburn"
   },
+  "Streptopelia decaocto": {
+    "bewertung": {
+      "detail": 0.343,
+      "farbe": 0.424,
+      "fuellung": 0.686,
+      "gesamt": 16.08,
+      "inseln": 1
+    },
+    "datei": "File:TurturStoliczkaeKeulemans.jpg",
+    "jahr": 1891,
+    "kuenstler": "John Gerrard Keulemans",
+    "punkte": 9,
+    "seite": "https://commons.wikimedia.org/wiki/File:TurturStoliczkaeKeulemans.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/TurturStoliczkaeKeulemans.jpg/1280px-TurturStoliczkaeKeulemans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "verglichen": [
+      {
+        "datei": "File:TurturStoliczkaeKeulemans.jpg",
+        "detail": 0.343,
+        "farbe": 0.424,
+        "fuellung": 0.686,
+        "gesamt": 16.08,
+        "inseln": 1
+      }
+    ],
+    "werk": "Keulemans"
+  },
   "Tachybaptus ruficollis": {
     "bewertung": {
       "detail": 0.228,
