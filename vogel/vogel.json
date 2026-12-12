@@ -1,20 +1,21 @@
 {
-  "deutsch": "Türkentaube",
-  "latein": "Streptopelia decaocto",
-  "zuletzt": "2026-12-05",
-  "tafel": "File:TurturStoliczkaeKeulemans.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:TurturStoliczkaeKeulemans.jpg",
+  "deutsch": "Stockente",
+  "latein": "Anas platyrhynchos",
+  "zuletzt": "2026-12-11",
+  "tafel": "File:The Indian ducks and their allies (1908) (14565347917).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:The_Indian_ducks_and_their_allies_(1908)_(14565347917).jpg",
   "bewertung": {
-    "farbe": 0.424,
-    "detail": 0.343,
-    "fuellung": 0.686,
-    "inseln": 1,
-    "gesamt": 16.08
+    "detail": 0.284,
+    "farbe": 0.692,
+    "fuellung": 0.422,
+    "gesamt": 19.15,
+    "inseln": 1
   },
-  "stand": "11.12. 15:12 Uhr",
-  "vogel_am": "2026-12-11",
-  "slot": "2026-12-11 15",
+  "stand": "12.12. 03:12 Uhr",
+  "vogel_am": "2026-12-12",
+  "slot": "2026-12-12 03",
   "verlauf": [
+    "Anas platyrhynchos",
     "Streptopelia decaocto",
     "Chloris chloris",
     "Mergus merganser",
@@ -33,7 +34,6 @@
     "Corvus frugilegus",
     "Corvus corone",
     "Actitis hypoleucos",
-    "Turdus merula",
-    "Buteo buteo"
+    "Turdus merula"
   ]
 }
