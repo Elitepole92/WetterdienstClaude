@@ -1,20 +1,21 @@
 {
-  "deutsch": "Buchfink",
-  "latein": "Fringilla coelebs",
-  "zuletzt": "2026-12-11",
-  "tafel": "File:The birds of Europe (1837) (14749620464).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:The_birds_of_Europe_(1837)_(14749620464).jpg",
+  "deutsch": "Amsel",
+  "latein": "Turdus merula",
+  "zuletzt": "2026-12-12",
+  "tafel": "File:GouldBirdsEuropeIIBlackbird.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBlackbird.jpg",
   "bewertung": {
-    "detail": 0.304,
-    "farbe": 0.429,
-    "fuellung": 0.942,
-    "gesamt": 19.83,
+    "detail": 0.256,
+    "farbe": 0.453,
+    "fuellung": 0.888,
+    "gesamt": 20.36,
     "inseln": 1
   },
-  "stand": "13.12. 15:12 Uhr",
-  "vogel_am": "2026-12-13",
-  "slot": "2026-12-13 15",
+  "stand": "14.12. 15:12 Uhr",
+  "vogel_am": "2026-12-14",
+  "slot": "2026-12-14 15",
   "verlauf": [
+    "Turdus merula",
     "Fringilla coelebs",
     "Anas platyrhynchos",
     "Streptopelia decaocto",
@@ -33,7 +34,6 @@
     "Parus major",
     "Ardea cinerea",
     "Corvus frugilegus",
-    "Corvus corone",
-    "Actitis hypoleucos"
+    "Corvus corone"
   ]
 }
