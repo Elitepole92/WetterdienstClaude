@@ -1,20 +1,21 @@
 {
-  "deutsch": "Rotkehlchen",
-  "latein": "Erithacus rubecula",
+  "deutsch": "Wacholderdrossel",
+  "latein": "Turdus pilaris",
   "zuletzt": "2026-12-12",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10036178774).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10036178774).jpg",
+  "tafel": "File:Turdus pilaris 1873.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_1873.jpg",
   "bewertung": {
-    "detail": 0.262,
-    "farbe": 0.777,
-    "fuellung": 0.988,
-    "gesamt": 27.96,
-    "inseln": 1
+    "farbe": 0.39,
+    "detail": 0.303,
+    "fuellung": 0.829,
+    "inseln": 1,
+    "gesamt": 18.69
   },
-  "stand": "15.12. 15:12 Uhr",
-  "vogel_am": "2026-12-15",
-  "slot": "2026-12-15 15",
+  "stand": "16.12. 08:57 Uhr",
+  "vogel_am": "2026-12-16",
+  "slot": "2026-12-16 03",
   "verlauf": [
+    "Turdus pilaris",
     "Erithacus rubecula",
     "Turdus merula",
     "Fringilla coelebs",
@@ -33,7 +34,6 @@
     "Dendrocopos major",
     "Branta leucopsis",
     "Parus major",
-    "Ardea cinerea",
-    "Corvus frugilegus"
+    "Ardea cinerea"
   ]
 }

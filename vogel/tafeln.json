@@ -3095,6 +3095,72 @@
     ],
     "werk": "Gould"
   },
+  "Turdus pilaris": {
+    "bewertung": {
+      "detail": 0.303,
+      "farbe": 0.39,
+      "fuellung": 0.829,
+      "gesamt": 18.69,
+      "inseln": 1
+    },
+    "datei": "File:Turdus pilaris 1873.jpg",
+    "jahr": 1873,
+    "kuenstler": "John Gerrard Keulemans",
+    "punkte": 11,
+    "seite": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_1873.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Turdus_pilaris_1873.jpg/1280px-Turdus_pilaris_1873.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "verglichen": [
+      {
+        "datei": "File:Turdus pilaris 1873.jpg",
+        "detail": 0.303,
+        "farbe": 0.39,
+        "fuellung": 0.829,
+        "gesamt": 18.69,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Keulemans Onze vogels 2 17.jpg",
+        "detail": 0.314,
+        "farbe": 0.419,
+        "fuellung": 0.789,
+        "gesamt": 17.64,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Onze vogels in huis en tuin (1869) (14751342572).jpg",
+        "detail": 0.307,
+        "farbe": 0.321,
+        "fuellung": 0.796,
+        "gesamt": 15.88,
+        "inseln": 1
+      },
+      {
+        "datei": "File:TurdusHybridKeulemans.jpg",
+        "detail": 0.359,
+        "farbe": 0.472,
+        "fuellung": 0.468,
+        "gesamt": 14.17,
+        "inseln": 1
+      },
+      {
+        "datei": "File:A naturalist's sketch book (Plate 23) BHL46157845.jpg",
+        "detail": 0.216,
+        "farbe": 0.448,
+        "fuellung": 0.683,
+        "gesamt": 18.43,
+        "inseln": 1
+      },
+      {
+        "datei": "File:British birds - (20355745475).jpg",
+        "detail": 0.253,
+        "farbe": 0.647,
+        "fuellung": 0.748,
+        "gesamt": 16.63,
+        "inseln": 3
+      }
+    ],
+    "werk": "Keulemans"
+  },
   "Tyto alba": {
     "bewertung": {
       "detail": 0.314,
