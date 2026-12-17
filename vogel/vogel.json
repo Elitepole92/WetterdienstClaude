@@ -1,20 +1,21 @@
 {
-  "deutsch": "Wacholderdrossel",
-  "latein": "Turdus pilaris",
+  "deutsch": "Teichhuhn",
+  "latein": "Gallinula chloropus",
   "zuletzt": "2026-12-12",
-  "tafel": "File:Turdus pilaris 1873.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris_1873.jpg",
+  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10560355216).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10560355216).jpg",
   "bewertung": {
-    "farbe": 0.39,
-    "detail": 0.303,
-    "fuellung": 0.829,
-    "inseln": 1,
-    "gesamt": 18.69
+    "detail": 0.257,
+    "farbe": 0.86,
+    "fuellung": 0.911,
+    "gesamt": 28.78,
+    "inseln": 1
   },
-  "stand": "16.12. 15:02 Uhr",
-  "vogel_am": "2026-12-16",
-  "slot": "2026-12-16 15",
+  "stand": "17.12. 03:02 Uhr",
+  "vogel_am": "2026-12-17",
+  "slot": "2026-12-17 03",
   "verlauf": [
+    "Gallinula chloropus",
     "Turdus pilaris",
     "Erithacus rubecula",
     "Turdus merula",
@@ -33,7 +34,6 @@
     "Larus argentatus",
     "Dendrocopos major",
     "Branta leucopsis",
-    "Parus major",
-    "Ardea cinerea"
+    "Parus major"
   ]
 }
