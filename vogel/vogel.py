@@ -33,6 +33,7 @@ FONTS = HIER / "fonts"
 TAFELN = HIER / "tafeln.json"      # Cache: Art -> gewählte Tafel samt Bewertung (oder null)
 INFO = HIER / "vogel.json"
 SPRUCH = HIER.parent / "spruch.json"  # vom Wetterlauf, direkt vor dem Vogel-Lauf aktualisiert
+SPRUCH_IM_BILD = False  # Wetterspruch pausiert; True setzt Spruch und Wetterzeile wieder oben ins Bild
 
 LAT, LNG, RADIUS_KM = 53.08, 8.81, 20
 TZ = ZoneInfo("Europe/Berlin")
@@ -646,7 +647,7 @@ def nur_spruch_erneuern(info, jetzt):
     tafeln = json.loads(TAFELN.read_text("utf-8"))
     tafel = tafeln[info["latein"]]
     platte = bereite_tafel_auf(hole_bild(tafel["url"]))
-    wetter = json.loads(SPRUCH.read_text("utf-8")) if SPRUCH.exists() else None
+    wetter = json.loads(SPRUCH.read_text("utf-8")) if SPRUCH_IM_BILD and SPRUCH.exists() else None
     seite(platte, info, wetter).save(HIER / "vogel.png", optimize=True)
     info.update(stand=jetzt.strftime("%d.%m. %H:%M Uhr"), slot=zeitfenster(jetzt))
     INFO.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", "utf-8")
@@ -711,7 +712,7 @@ def main():
     art, tafel, platte = gewaehlt
     print(f"Gewählt: {art['deutsch']} ({art['latein']}) – {tafel['datei']}")
     art = letzte_sichtung(art, tage)
-    wetter = json.loads(SPRUCH.read_text("utf-8")) if SPRUCH.exists() else None
+    wetter = json.loads(SPRUCH.read_text("utf-8")) if SPRUCH_IM_BILD and SPRUCH.exists() else None
     seite(platte, art, wetter).save(HIER / "vogel.png", optimize=True)
 
     info = {

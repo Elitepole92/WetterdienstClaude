@@ -2,11 +2,10 @@ name: Vogel-Lexikon
 
 on:
   schedule:
-    # Normalerweise stößt der Wetterlauf (3:00 und 15:00 Berliner Zeit) das Bild an:
-    # um 3 Uhr mit neuem Vogel des Tages, um 15 Uhr nur mit neuem Spruch.
-    # Reserve: alle 15 Minuten prüfen; fehlt das Bild für ein Zeitfenster noch, wird es
-    # zwischen :10 und :59 der folgenden Stunde nachgeholt.
-    - cron: "*/15 * * * *"
+    # Einmal täglich ein neuer Vogel, gegen 3 Uhr Berliner Zeit. GitHub startet geplante
+    # Läufe oft verspätet oder lässt sie aus, deshalb nachts alle 15 Minuten prüfen; der
+    # Schritt "Zeitfenster prüfen" sorgt dafür, dass pro Tag nur ein Vogel kommt.
+    - cron: "*/15 1-3 * * *"
   workflow_dispatch:
     inputs:
       art:
@@ -31,8 +30,7 @@ jobs:
           hm=$(TZ=Europe/Berlin date '+%H%M')
           tag=$(TZ=Europe/Berlin date '+%Y-%m-%d')
           case "$hm" in
-            031[0-9]|03[2-5]?|04??) fenster="$tag 03" ;;
-            151[0-9]|15[2-5]?|16??) fenster="$tag 15" ;;
+            03??|04??) fenster="$tag 03" ;;
             *) fenster="" ;;
           esac
           letzter=$(jq -r '.slot // ""' vogel/vogel.json 2>/dev/null || true)
