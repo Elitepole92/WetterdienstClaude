@@ -2,7 +2,8 @@
 
 > **Pausiert seit 17.12.2026:** Der geplante Wetterspruch-Lauf ist ausgeschaltet und der Spruch
 > steht nicht mehr im Vogelbild (`SPRUCH_IM_BILD = False` in `vogel/vogel.py`). Der Vogel kommt
-> allein über den GitHub-Zeitplan, einmal täglich ab 3 Uhr (erster GitHub-Lauf danach).
+> einmal täglich um 3 Uhr: eine kleine geplante Claude-Aufgabe (Haiku) stößt den Workflow an;
+> der GitHub-Zeitplan holt ihn nach, falls der Anstoß ausfällt.
 
 Erzeugt 2× täglich (3:00 und 15:00 Uhr Europe/Berlin) einen trocken-frechen norddeutschen
 Wetterspruch für Bremen, Östliche Vorstadt. Ergebnis ist `spruch.json`; die GitHub Action in
