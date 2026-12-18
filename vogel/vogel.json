@@ -1,20 +1,21 @@
 {
-  "deutsch": "Teichhuhn",
-  "latein": "Gallinula chloropus",
-  "zuletzt": "2026-12-12",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10560355216).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10560355216).jpg",
+  "deutsch": "Rabenkrähe",
+  "latein": "Corvus corone",
+  "zuletzt": "2026-12-11",
+  "tafel": "File:British birds (1915) (19795669463).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795669463).jpg",
   "bewertung": {
-    "detail": 0.257,
-    "farbe": 0.86,
-    "fuellung": 0.911,
-    "gesamt": 28.78,
+    "detail": 0.162,
+    "farbe": 0.425,
+    "fuellung": 0.723,
+    "gesamt": 19.24,
     "inseln": 1
   },
-  "stand": "17.12. 21:56 Uhr",
-  "vogel_am": "2026-12-17",
-  "slot": "2026-12-17 15",
+  "stand": "18.12. 09:10 Uhr",
+  "vogel_am": "2026-12-18",
+  "slot": "2026-12-18 03",
   "verlauf": [
+    "Corvus corone",
     "Gallinula chloropus",
     "Turdus pilaris",
     "Erithacus rubecula",
@@ -33,7 +34,6 @@
     "Bucephala clangula",
     "Larus argentatus",
     "Dendrocopos major",
-    "Branta leucopsis",
-    "Parus major"
+    "Branta leucopsis"
   ]
 }
