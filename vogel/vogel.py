@@ -528,6 +528,7 @@ def papierton(platte):
 
 MAX_BESCHNITT = 0.35  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
 MAX_MOTIV_VERLUST = 0.12  # und dabei höchstens so viel vom Motiv (gewichtet)
+MAX_KANTE = 1.5  # Schnittkante nicht durch große, kräftige Motivteile (Kopf, Körper)
 
 
 def _setze_platte(img, platte, feld):
@@ -603,17 +604,20 @@ def _fuelle_flaeche(img, platte, flaeche):
         """Startindex des Fensters der Länge `behalten` mit der meisten Masse, und Anteil,
         der außerhalb liegt."""
         if behalten >= len(profil):
-            return 0, 0.0
+            return 0, 0.0, 0.0
         # Kantenstrafe: lieber durch Hintergrund schneiden als mitten durch Kopf oder Schnabel
         strafe = behalten * 0.15
         beste = max(range(len(profil) - behalten + 1),
                     key=lambda i: sum(profil[i:i + behalten])
                     - strafe * (profil[i] + profil[i + behalten - 1]))
-        return beste, 1 - sum(profil[beste:beste + behalten]) / (sum(profil) or 1)
+        fenster = profil[beste:beste + behalten]
+        mittel = sum(fenster) / behalten or 1
+        kante = max(fenster[0], fenster[-1]) / mittel  # >1: Schnitt läuft durch kräftiges Motiv
+        return beste, 1 - sum(fenster) / (sum(profil) or 1), kante
 
-    sx, weg_x = bester_schnitt(spalten, round(fb / k))
-    sy, weg_y = bester_schnitt(zeilen, round(fh / k))
-    if weg_x + weg_y > MAX_MOTIV_VERLUST:
+    sx, weg_x, kante_x = bester_schnitt(spalten, round(fb / k))
+    sy, weg_y, kante_y = bester_schnitt(zeilen, round(fh / k))
+    if weg_x + weg_y > MAX_MOTIV_VERLUST or max(kante_x, kante_y) > MAX_KANTE:
         return False
     links = min(sx * k, nb - fb)
     oben = min(sy * k, nh - fh)
