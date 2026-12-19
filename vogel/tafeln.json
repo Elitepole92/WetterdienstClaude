@@ -2992,17 +2992,17 @@
   "Turdus merula": {
     "bewertung": {
       "detail": 0.257,
-      "farbe": 0.454,
-      "fuellung": 0.793,
-      "gesamt": 19.24,
+      "farbe": 0.565,
+      "fuellung": 0.894,
+      "gesamt": 20.67,
       "inseln": 1
     },
-    "datei": "File:GouldBirdsEuropeIIBlackbird.jpg",
-    "jahr": 1837,
-    "kuenstler": "J and E Gould E Lear",
-    "punkte": 9,
-    "seite": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBlackbird.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/GouldBirdsEuropeIIBlackbird.jpg/1280px-GouldBirdsEuropeIIBlackbird.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "datei": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 71) (6059395396).jpg",
+    "jahr": 1820,
+    "kuenstler": "Baldamus, A. C. Eduard; Blasius, J. H.; Naumann, Johann Andreas; Naumann, Johann Friedrich; Sturm, Fr.",
+    "punkte": 5,
+    "seite": "https://commons.wikimedia.org/wiki/File:Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands,_nach_einigen_Erfahrungen_entworfen_(Taf._71)_(6059395396).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands%2C_nach_einigen_Erfahrungen_entworfen_%28Taf._71%29_%286059395396%29.jpg/1280px-Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands%2C_nach_einigen_Erfahrungen_entworfen_%28Taf._71%29_%286059395396%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "verglichen": [
       {
         "datei": "File:Turdus merula 1869.jpg",
@@ -3037,23 +3037,23 @@
         "inseln": 1
       },
       {
-        "datei": "File:A naturalist's sketch book (Plate 22) BHL46157839.jpg",
-        "detail": 0.176,
-        "farbe": 0.432,
-        "fuellung": 0.665,
-        "gesamt": 18.48,
+        "datei": "File:Birds of Great Britain and Ireland (1907) (14568619978).jpg",
+        "detail": 0.263,
+        "farbe": 0.767,
+        "fuellung": 0.481,
+        "gesamt": 20.66,
         "inseln": 1
       },
       {
-        "datei": "File:British birds (1915) (20229954889).jpg",
-        "detail": 0.245,
-        "farbe": 0.636,
-        "fuellung": 0.766,
-        "gesamt": 16.75,
-        "inseln": 3
+        "datei": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 71) (6059395396).jpg",
+        "detail": 0.257,
+        "farbe": 0.565,
+        "fuellung": 0.894,
+        "gesamt": 20.67,
+        "inseln": 1
       }
     ],
-    "werk": "Gould"
+    "werk": "Naumann"
   },
   "Turdus pilaris": {
     "bewertung": {
