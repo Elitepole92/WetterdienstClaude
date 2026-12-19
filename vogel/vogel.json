@@ -1,23 +1,23 @@
 {
-  "deutsch": "Amsel",
-  "latein": "Turdus merula",
-  "zuletzt": "2026-12-12",
-  "tafel": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 71) (6059395396).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands,_nach_einigen_Erfahrungen_entworfen_(Taf._71)_(6059395396).jpg",
+  "deutsch": "Silberreiher",
+  "latein": "Ardea alba",
+  "zuletzt": "2026-12-18",
+  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (20549807560).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(20549807560).jpg",
   "bewertung": {
-    "farbe": 0.565,
-    "detail": 0.257,
-    "fuellung": 0.894,
+    "farbe": 0.799,
+    "detail": 0.256,
+    "fuellung": 0.997,
     "inseln": 1,
-    "gesamt": 20.67
+    "gesamt": 28.62
   },
   "stand": "19.12. 14:46 Uhr",
   "vogel_am": "2026-12-19",
   "slot": "2026-12-19 03",
   "verlauf": [
+    "Ardea alba",
     "Turdus merula",
     "Gallinula chloropus",
-    "Ardea alba",
     "Anas platyrhynchos",
     "Corvus corone",
     "Turdus pilaris",
