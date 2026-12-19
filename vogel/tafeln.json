@@ -531,10 +531,10 @@
   },
   "Ardea alba": {
     "bewertung": {
-      "detail": 0.248,
-      "farbe": 0.796,
-      "fuellung": 0.836,
-      "gesamt": 26.73,
+      "detail": 0.256,
+      "farbe": 0.799,
+      "fuellung": 0.997,
+      "gesamt": 28.62,
       "inseln": 1
     },
     "datei": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (20549807560).jpg",
@@ -548,48 +548,48 @@
         "datei": "File:Bul02BirdP036.jpg",
         "detail": 0.276,
         "farbe": 0.666,
-        "fuellung": 0.954,
-        "gesamt": 22.13,
+        "fuellung": 0.796,
+        "gesamt": 20.23,
         "inseln": 2
       },
       {
         "datei": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (20549807560).jpg",
-        "detail": 0.248,
-        "farbe": 0.796,
-        "fuellung": 0.836,
-        "gesamt": 26.73,
+        "detail": 0.256,
+        "farbe": 0.799,
+        "fuellung": 0.997,
+        "gesamt": 28.62,
         "inseln": 1
       },
       {
         "datei": "File:NZ Blue & White Herons.jpg",
         "detail": 0.284,
         "farbe": 0.61,
-        "fuellung": 0.949,
-        "gesamt": 23.83,
+        "fuellung": 0.792,
+        "gesamt": 21.95,
         "inseln": 1
       },
       {
         "datei": "File:British birds (1915) (20390434076).jpg",
         "detail": 0.252,
         "farbe": 0.684,
-        "fuellung": 0.776,
-        "gesamt": 23.72,
-        "inseln": 1
-      },
-      {
-        "datei": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 222) (6059446046).jpg",
-        "detail": 0.327,
-        "farbe": 0.222,
-        "fuellung": 0.97,
-        "gesamt": 13.68,
+        "fuellung": 0.647,
+        "gesamt": 22.18,
         "inseln": 1
       },
       {
         "datei": "File:Reports on the fishes, reptiles and birds of Massachusetts (1839) (14747885821).jpg",
         "detail": 0.374,
         "farbe": 0.061,
-        "fuellung": 0.309,
-        "gesamt": 1.31,
+        "fuellung": 0.258,
+        "gesamt": 0.7,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Theo van Hoytema - Animal Studies- Two Silver Herons - 2011.200 - Cleveland Museum of Art.jpg",
+        "detail": 0.339,
+        "farbe": 0.289,
+        "fuellung": 0.818,
+        "gesamt": 12.5,
         "inseln": 1
       }
     ],
