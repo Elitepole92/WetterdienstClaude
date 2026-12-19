@@ -1812,11 +1812,19 @@
         "inseln": 2
       },
       {
-        "datei": "File:British birds (1915) (19794067864).jpg",
-        "detail": 0.235,
-        "farbe": 0.597,
-        "fuellung": 0.704,
-        "gesamt": 21.36,
+        "datei": "File:Gallinula chloropus by Naumann.jpg",
+        "detail": 0.247,
+        "farbe": 0.552,
+        "fuellung": 0.788,
+        "gesamt": 20.27,
+        "inseln": 1
+      },
+      {
+        "datei": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 240) (6058904439).jpg",
+        "detail": 0.324,
+        "farbe": 0.372,
+        "fuellung": 0.853,
+        "gesamt": 15.31,
         "inseln": 1
       }
     ],
