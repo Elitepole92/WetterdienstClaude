@@ -162,6 +162,8 @@ def suche_tafel(art):
                                              "Categories", "Credit")]).lower()
         if any(w in titel.lower() for w in SPERRWOERTER):
             continue
+        if re.search(r"\b(eggs?|eier|oolog\w*)\b", text):  # Eiertafeln (nicht „Reiher“)
+            continue
         # Voller Name, oder (bei alten Gattungsnamen) das Epitheton als ganzes Wort im
         # Dateinamen plus der deutsche Name – sonst rutschen Unterarten/Verwandte durch.
         name_ok = latein.lower() in text or (
@@ -260,7 +262,8 @@ def beste_tafel(art):
         k["bewertung"] = bewerte(bild, k)
         print(f"  {k['bewertung']}  {k['datei']}")
         verglichen.append({"datei": k["datei"], **k["bewertung"]})
-        if k["bewertung"]["farbe"] < MIN_FARBE or k["bewertung"]["fuellung"] < MIN_FUELLUNG:
+        if (k["bewertung"]["farbe"] < MIN_FARBE or k["bewertung"]["fuellung"] < MIN_FUELLUNG
+                or k["bewertung"]["inseln"] >= 5):  # Eier- oder Sammeltafel
             continue
         if not beste or k["bewertung"]["gesamt"] > beste[0]["bewertung"]["gesamt"]:
             beste = (k, bild)
@@ -601,7 +604,11 @@ def _fuelle_flaeche(img, platte, flaeche):
         der außerhalb liegt."""
         if behalten >= len(profil):
             return 0, 0.0
-        beste = max(range(len(profil) - behalten + 1), key=lambda i: sum(profil[i:i + behalten]))
+        # Kantenstrafe: lieber durch Hintergrund schneiden als mitten durch Kopf oder Schnabel
+        strafe = behalten * 0.15
+        beste = max(range(len(profil) - behalten + 1),
+                    key=lambda i: sum(profil[i:i + behalten])
+                    - strafe * (profil[i] + profil[i + behalten - 1]))
         return beste, 1 - sum(profil[beste:beste + behalten]) / (sum(profil) or 1)
 
     sx, weg_x = bester_schnitt(spalten, round(fb / k))

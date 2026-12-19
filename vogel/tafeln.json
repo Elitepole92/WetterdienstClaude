@@ -3005,56 +3005,6 @@
     ],
     "werk": "Thorburn"
   },
-  "Turdus merula": {
-    "bewertung": {
-      "detail": 0.337,
-      "farbe": 0.795,
-      "fuellung": 0.842,
-      "gesamt": 23.43,
-      "inseln": 1
-    },
-    "datei": "File:Naumann (I. 32) (6008184991).jpg",
-    "jahr": 1905,
-    "kuenstler": "Hennicke, Carl Richard; Naumann, Johann Andreas; Naumann, Johann Andreas; Naumann, Johann Friedrich",
-    "punkte": 5,
-    "seite": "https://commons.wikimedia.org/wiki/File:Naumann_(I._32)_(6008184991).jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Naumann_%28I._32%29_%286008184991%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "verglichen": [
-      {
-        "datei": "File:GouldBirdsEuropeIIBlackbird.jpg",
-        "detail": 0.257,
-        "farbe": 0.454,
-        "fuellung": 0.793,
-        "gesamt": 19.24,
-        "inseln": 1
-      },
-      {
-        "datei": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 71) (6059395396).jpg",
-        "detail": 0.257,
-        "farbe": 0.565,
-        "fuellung": 0.894,
-        "gesamt": 20.67,
-        "inseln": 1
-      },
-      {
-        "datei": "File:Naumann (I. 18) (6008181849).jpg",
-        "detail": 0.309,
-        "farbe": 0.748,
-        "fuellung": 0.775,
-        "gesamt": 22.12,
-        "inseln": 1
-      },
-      {
-        "datei": "File:Naumann (I. 32) (6008184991).jpg",
-        "detail": 0.337,
-        "farbe": 0.795,
-        "fuellung": 0.842,
-        "gesamt": 23.43,
-        "inseln": 1
-      }
-    ],
-    "werk": "Naumann"
-  },
   "Turdus pilaris": {
     "bewertung": {
       "detail": 0.303,
