@@ -523,8 +523,8 @@ def papierton(platte):
     return tuple(sorted(p[i] for p in rand)[len(rand) // 2] for i in range(3))
 
 
-MAX_BESCHNITT = 0.25  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
-MAX_MOTIV_VERLUST = 0.06  # und dabei höchstens so viel vom Motiv (gewichtet)
+MAX_BESCHNITT = 0.35  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
+MAX_MOTIV_VERLUST = 0.12  # und dabei höchstens so viel vom Motiv (gewichtet)
 
 
 def _setze_platte(img, platte, feld):
