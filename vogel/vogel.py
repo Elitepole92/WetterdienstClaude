@@ -529,6 +529,7 @@ def papierton(platte):
 MAX_BESCHNITT = 0.35  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
 MAX_MOTIV_VERLUST = 0.12  # und dabei höchstens so viel vom Motiv (gewichtet)
 MAX_KANTE = 1.5  # Schnittkante nicht durch große, kräftige Motivteile (Kopf, Körper)
+MAX_DUNKEL, MAX_DUNKEL_ANTEIL = 80, 0.03  # dunkle Pixel auf einer Schnittlinie = Vogel getroffen
 
 
 def _setze_platte(img, platte, feld):
@@ -621,6 +622,22 @@ def _fuelle_flaeche(img, platte, flaeche):
         return False
     links = min(sx * k, nb - fb)
     oben = min(sy * k, nh - fh)
+    # Notbremse: liegen auf einer Schnittlinie dunkle Motivpixel (Kopf, Körper, Schwanz),
+    # lieber nicht füllen als einen Vogel anschneiden
+    grau = p.convert("L")
+    linien = []
+    if links > 0:
+        linien.append((links, oben, links + 1, oben + fh))
+    if links + fb < nb:
+        linien.append((links + fb - 1, oben, links + fb, oben + fh))
+    if oben > 0:
+        linien.append((links, oben, links + fb, oben + 1))
+    if oben + fh < nh:
+        linien.append((links, oben + fh - 1, links + fb, oben + fh))
+    for box in linien:
+        werte = list(grau.crop(box).getdata())
+        if sum(1 for v in werte if v < MAX_DUNKEL) / len(werte) > MAX_DUNKEL_ANTEIL:
+            return False
     img.paste(p.crop((links, oben, links + fb, oben + fh)), (fx0, fy0))
     return True
 
