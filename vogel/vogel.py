@@ -61,7 +61,7 @@ MIN_FARBE = 0.15      # mittlere Sättigung der Zeichnung; darunter gilt sie als
 MIN_FUELLUNG = 0.35   # darunter bliebe zu viel Leerraum (z. B. Panoramen)
 MAX_KANDIDATEN = 6    # so viele Tafeln pro Art herunterladen und bewerten
 SPERRWOERTER = ("egg", "eier", "oolog", "skelet", "skull", "schädel", "map", "karte",
-                "nest", "feder", "feather", "stamp", "briefmarke", "photo")
+                "nest", "feder", "feather", "stamp", "briefmarke", "photo", "sketch", "skizze")
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
           "September", "Oktober", "November", "Dezember"]
 
@@ -766,7 +766,7 @@ def main():
 
     gewaehlt = None
     for art in reihenfolge[:12]:
-        if art["latein"] in tafeln and not args.art:
+        if art["latein"] in tafeln:  # auch bei --art die gespeicherte Auswahl nehmen
             tafel = tafeln[art["latein"]]
             if tafel:
                 gewaehlt = (art, tafel, bereite_tafel_auf(hole_bild(tafel["url"])))
@@ -774,7 +774,8 @@ def main():
         else:
             print(f"Suche Tafel für {art['latein']} ({art['deutsch']}) …")
             treffer = beste_tafel(art)
-            tafeln[art["latein"]] = treffer[0] if treffer else None
+            if not args.art:  # Test-Läufe mit erzwungener Art überschreiben die Auswahl nicht
+                tafeln[art["latein"]] = treffer[0] if treffer else None
             if treffer:
                 gewaehlt = (art, *treffer)
                 break

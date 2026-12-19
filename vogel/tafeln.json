@@ -3023,18 +3023,18 @@
   },
   "Turdus merula": {
     "bewertung": {
-      "detail": 0.176,
-      "farbe": 0.432,
-      "fuellung": 0.665,
-      "gesamt": 18.48,
+      "detail": 0.257,
+      "farbe": 0.454,
+      "fuellung": 0.793,
+      "gesamt": 19.24,
       "inseln": 1
     },
-    "datei": "File:A naturalist's sketch book (Plate 22) BHL46157839.jpg",
-    "jahr": 1919,
-    "kuenstler": "Thorburn, Archibald",
+    "datei": "File:GouldBirdsEuropeIIBlackbird.jpg",
+    "jahr": 1837,
+    "kuenstler": "J and E Gould E Lear",
     "punkte": 9,
-    "seite": "https://commons.wikimedia.org/wiki/File:A_naturalist%27s_sketch_book_(Plate_22)_BHL46157839.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/A_naturalist%27s_sketch_book_%28Plate_22%29_BHL46157839.jpg/1280px-A_naturalist%27s_sketch_book_%28Plate_22%29_BHL46157839.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seite": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBlackbird.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/GouldBirdsEuropeIIBlackbird.jpg/1280px-GouldBirdsEuropeIIBlackbird.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "verglichen": [
       {
         "datei": "File:Turdus merula 1869.jpg",
@@ -3042,6 +3042,14 @@
         "farbe": 0.269,
         "fuellung": 0.45,
         "gesamt": 12.7,
+        "inseln": 1
+      },
+      {
+        "datei": "File:GouldBirdsEuropeIIBlackbird.jpg",
+        "detail": 0.257,
+        "farbe": 0.454,
+        "fuellung": 0.793,
+        "gesamt": 19.24,
         "inseln": 1
       },
       {
@@ -3075,17 +3083,9 @@
         "fuellung": 0.766,
         "gesamt": 16.75,
         "inseln": 3
-      },
-      {
-        "datei": "File:British birds - (20169103659).jpg",
-        "detail": 0.239,
-        "farbe": 0.615,
-        "fuellung": 0.762,
-        "gesamt": 16.35,
-        "inseln": 3
       }
     ],
-    "werk": "Thorburn"
+    "werk": "Gould"
   },
   "Turdus pilaris": {
     "bewertung": {
