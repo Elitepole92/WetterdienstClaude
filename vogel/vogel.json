@@ -1,23 +1,23 @@
 {
-  "deutsch": "Teichhuhn",
-  "latein": "Gallinula chloropus",
+  "deutsch": "Amsel",
+  "latein": "Turdus merula",
   "zuletzt": "2026-12-12",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (10560355216).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(10560355216).jpg",
+  "tafel": "File:GouldBirdsEuropeIIBlackbird.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBlackbird.jpg",
   "bewertung": {
-    "farbe": 0.86,
+    "farbe": 0.454,
     "detail": 0.257,
-    "fuellung": 0.76,
+    "fuellung": 0.793,
     "inseln": 1,
-    "gesamt": 26.97
+    "gesamt": 19.24
   },
-  "stand": "19.12. 14:43 Uhr",
+  "stand": "19.12. 14:44 Uhr",
   "vogel_am": "2026-12-19",
   "slot": "2026-12-19 03",
   "verlauf": [
+    "Turdus merula",
     "Gallinula chloropus",
     "Ardea alba",
-    "Turdus merula",
     "Anas platyrhynchos",
     "Corvus corone",
     "Turdus pilaris",
