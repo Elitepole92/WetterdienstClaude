@@ -409,8 +409,8 @@
     "bewertung": {
       "detail": 0.284,
       "farbe": 0.692,
-      "fuellung": 0.422,
-      "gesamt": 19.15,
+      "fuellung": 0.353,
+      "gesamt": 18.31,
       "inseln": 1
     },
     "datei": "File:The Indian ducks and their allies (1908) (14565347917).jpg",
@@ -424,49 +424,49 @@
         "datei": "File:Anas platyrhynchos 1869.jpg",
         "detail": 0.25,
         "farbe": 0.386,
-        "fuellung": 0.5,
-        "gesamt": 15.46,
-        "inseln": 1
-      },
-      {
-        "datei": "File:The birds of Europe (1837) (14563996429).jpg",
-        "detail": 0.283,
-        "farbe": 0.466,
-        "fuellung": 0.422,
-        "gesamt": 14.63,
+        "fuellung": 0.417,
+        "gesamt": 14.47,
         "inseln": 1
       },
       {
         "datei": "File:Keulemans Onze vogels 1 69.jpg",
         "detail": 0.284,
         "farbe": 0.327,
-        "fuellung": 0.479,
-        "gesamt": 12.51,
+        "fuellung": 0.399,
+        "gesamt": 11.57,
         "inseln": 1
       },
       {
         "datei": "File:The Indian ducks and their allies (1908) (14565347917).jpg",
         "detail": 0.284,
         "farbe": 0.692,
-        "fuellung": 0.422,
-        "gesamt": 19.15,
+        "fuellung": 0.353,
+        "gesamt": 18.31,
         "inseln": 1
       },
       {
         "datei": "File:The Indian ducks and their allies (6254570660).jpg",
         "detail": 0.282,
         "farbe": 0.691,
-        "fuellung": 0.421,
-        "gesamt": 19.14,
+        "fuellung": 0.351,
+        "gesamt": 18.31,
         "inseln": 1
       },
       {
         "datei": "File:Archibald Thorburn Winter landscape with mallard.jpg",
         "detail": 0.301,
         "farbe": 0.635,
-        "fuellung": 0.51,
-        "gesamt": 15.81,
+        "fuellung": 0.426,
+        "gesamt": 14.8,
         "inseln": 2
+      },
+      {
+        "datei": "File:Mallard Duck in Flight by Archibald Thorburn 1897, watercolor.jpg",
+        "detail": 0.272,
+        "farbe": 0.547,
+        "fuellung": 0.438,
+        "gesamt": 16.63,
+        "inseln": 1
       }
     ],
     "werk": "Keulemans"

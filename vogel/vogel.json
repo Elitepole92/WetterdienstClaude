@@ -1,20 +1,21 @@
 {
-  "deutsch": "Teichhuhn",
-  "latein": "Gallinula chloropus",
-  "zuletzt": "2026-12-12",
-  "tafel": "File:Gallinula chloropus by Naumann.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Gallinula_chloropus_by_Naumann.jpg",
+  "deutsch": "Anas platyrhynchos",
+  "latein": "Anas platyrhynchos",
+  "zuletzt": null,
+  "tafel": "File:The Indian ducks and their allies (1908) (14565347917).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:The_Indian_ducks_and_their_allies_(1908)_(14565347917).jpg",
   "bewertung": {
-    "farbe": 0.552,
-    "detail": 0.247,
-    "fuellung": 0.788,
+    "farbe": 0.692,
+    "detail": 0.284,
+    "fuellung": 0.353,
     "inseln": 1,
-    "gesamt": 20.27
+    "gesamt": 18.31
   },
   "stand": "19.12. 14:38 Uhr",
   "vogel_am": "2026-12-19",
   "slot": "2026-12-19 03",
   "verlauf": [
+    "Anas platyrhynchos",
     "Gallinula chloropus",
     "Ardea alba",
     "Corvus corone",
@@ -22,7 +23,6 @@
     "Erithacus rubecula",
     "Turdus merula",
     "Fringilla coelebs",
-    "Anas platyrhynchos",
     "Streptopelia decaocto",
     "Chloris chloris",
     "Mergus merganser",
