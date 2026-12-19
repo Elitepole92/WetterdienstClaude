@@ -523,8 +523,14 @@ def papierton(platte):
     return tuple(sorted(p[i] for p in rand)[len(rand) // 2] for i in range(3))
 
 
+MAX_BESCHNITT = 0.25  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
+MAX_MOTIV_VERLUST = 0.06  # und dabei höchstens so viel vom Motiv (gewichtet)
+
+
 def _setze_platte(img, platte, feld):
     x0, y0, x1, y1 = feld
+    if _fuelle_flaeche(img, platte, (4, 4, img.width - 4, y1 + 2)):
+        return
     p = platte
     faktor = min((x1 - x0) / p.width, (y1 - y0) / p.height)
     p = p.resize((int(p.width * faktor), int(p.height * faktor)), Image.LANCZOS)
@@ -565,6 +571,47 @@ def _setze_platte(img, platte, feld):
     ImageDraw.Draw(maske).rectangle((rx, ry, p.width - rx, p.height - ry), fill=255)
     maske = maske.filter(ImageFilter.GaussianBlur(weich / 2))
     img.paste(p, (x, y), maske)
+
+
+def _fuelle_flaeche(img, platte, flaeche):
+    """Tafel so skalieren, dass sie die ganze Fläche bis an den Rahmen füllt; Überstand wird
+    um den Schwerpunkt des Motivs herum abgeschnitten. Müsste mehr als MAX_BESCHNITT weg
+    (sehr breite oder sehr hohe Tafeln), wird nichts gemacht – dann läuft die Tafel aus."""
+    fx0, fy0, fx1, fy1 = flaeche
+    fb, fh = fx1 - fx0, fy1 - fy0
+    p = platte.crop((3, 3, platte.width - 3, platte.height - 3))  # feine Randlinien weg
+    faktor = max(fb / p.width, fh / p.height)
+    nb, nh = round(p.width * faktor), round(p.height * faktor)
+    if 1 - fb / nb > MAX_BESCHNITT or 1 - fh / nh > MAX_BESCHNITT:
+        return False
+    p = p.resize((nb, nh), Image.LANCZOS)
+    # Gewicht je Pixel: wie stark es sich vom Papier abhebt – ein dunkler Kopf zählt viel,
+    # heller Hintergrund wenig. Geschnitten wird dort, wo am wenigsten Gewicht wegfällt.
+    k = 8
+    klein = p.resize((max(1, nb // k), max(1, nh // k)))
+    abstand = ImageChops.difference(klein, Image.new("RGB", klein.size, PAPIER)).convert("L")
+    w, h = klein.size
+    werte = list(abstand.getdata())
+    spalten = [sum(werte[y * w + x] for y in range(h)) for x in range(w)]
+    zeilen = [sum(werte[y * w:(y + 1) * w]) for y in range(h)]
+    gesamt = sum(werte) or 1
+
+    def bester_schnitt(profil, behalten):
+        """Startindex des Fensters der Länge `behalten` mit der meisten Masse, und Anteil,
+        der außerhalb liegt."""
+        if behalten >= len(profil):
+            return 0, 0.0
+        beste = max(range(len(profil) - behalten + 1), key=lambda i: sum(profil[i:i + behalten]))
+        return beste, 1 - sum(profil[beste:beste + behalten]) / (sum(profil) or 1)
+
+    sx, weg_x = bester_schnitt(spalten, round(fb / k))
+    sy, weg_y = bester_schnitt(zeilen, round(fh / k))
+    if weg_x + weg_y > MAX_MOTIV_VERLUST:
+        return False
+    links = min(sx * k, nb - fb)
+    oben = min(sy * k, nh - fh)
+    img.paste(p.crop((links, oben, links + fb, oben + fh)), (fx0, fy0))
+    return True
 
 
 def _feder(p, seitlich, weich=40):
