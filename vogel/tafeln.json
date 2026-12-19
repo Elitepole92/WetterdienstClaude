@@ -3007,69 +3007,53 @@
   },
   "Turdus merula": {
     "bewertung": {
-      "detail": 0.256,
-      "farbe": 0.453,
-      "fuellung": 0.888,
-      "gesamt": 20.36,
+      "detail": 0.337,
+      "farbe": 0.795,
+      "fuellung": 0.842,
+      "gesamt": 23.43,
       "inseln": 1
     },
-    "datei": "File:GouldBirdsEuropeIIBlackbird.jpg",
-    "jahr": 1837,
-    "kuenstler": "J and E Gould E Lear",
-    "punkte": 9,
-    "seite": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIBlackbird.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/GouldBirdsEuropeIIBlackbird.jpg/1280px-GouldBirdsEuropeIIBlackbird.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "datei": "File:Naumann (I. 32) (6008184991).jpg",
+    "jahr": 1905,
+    "kuenstler": "Hennicke, Carl Richard; Naumann, Johann Andreas; Naumann, Johann Andreas; Naumann, Johann Friedrich",
+    "punkte": 5,
+    "seite": "https://commons.wikimedia.org/wiki/File:Naumann_(I._32)_(6008184991).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Naumann_%28I._32%29_%286008184991%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "verglichen": [
       {
-        "datei": "File:Turdus merula 1869.jpg",
-        "detail": 0.229,
-        "farbe": 0.247,
-        "fuellung": 0.53,
-        "gesamt": 13.37,
-        "inseln": 1
-      },
-      {
         "datei": "File:GouldBirdsEuropeIIBlackbird.jpg",
-        "detail": 0.256,
-        "farbe": 0.453,
-        "fuellung": 0.888,
-        "gesamt": 20.36,
+        "detail": 0.257,
+        "farbe": 0.454,
+        "fuellung": 0.793,
+        "gesamt": 19.24,
         "inseln": 1
       },
       {
-        "datei": "File:Keulemans Onze vogels 1 23.jpg",
-        "detail": 0.228,
-        "farbe": 0.251,
-        "fuellung": 0.521,
-        "gesamt": 12.36,
+        "datei": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 71) (6059395396).jpg",
+        "detail": 0.257,
+        "farbe": 0.565,
+        "fuellung": 0.894,
+        "gesamt": 20.67,
         "inseln": 1
       },
       {
-        "datei": "File:Onze vogels in huis en tuin (12239505706).jpg",
-        "detail": 0.227,
-        "farbe": 0.287,
-        "fuellung": 0.52,
-        "gesamt": 13.07,
+        "datei": "File:Naumann (I. 18) (6008181849).jpg",
+        "detail": 0.309,
+        "farbe": 0.748,
+        "fuellung": 0.775,
+        "gesamt": 22.12,
         "inseln": 1
       },
       {
-        "datei": "File:A naturalist's sketch book (Plate 22) BHL46157839.jpg",
-        "detail": 0.174,
-        "farbe": 0.439,
-        "fuellung": 0.759,
-        "gesamt": 19.77,
+        "datei": "File:Naumann (I. 32) (6008184991).jpg",
+        "detail": 0.337,
+        "farbe": 0.795,
+        "fuellung": 0.842,
+        "gesamt": 23.43,
         "inseln": 1
-      },
-      {
-        "datei": "File:British birds (1915) (20229954889).jpg",
-        "detail": 0.244,
-        "farbe": 0.637,
-        "fuellung": 0.88,
-        "gesamt": 18.14,
-        "inseln": 3
       }
     ],
-    "werk": "Gould"
+    "werk": "Naumann"
   },
   "Turdus pilaris": {
     "bewertung": {
