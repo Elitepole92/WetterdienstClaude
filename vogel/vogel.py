@@ -529,7 +529,7 @@ def papierton(platte):
 MAX_BESCHNITT = 0.15  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
 MAX_MOTIV_VERLUST = 0.05  # und dabei höchstens so viel vom Motiv (gewichtet)
 MAX_KANTE = 1.5  # Schnittkante nicht durch große, kräftige Motivteile (Kopf, Körper)
-MAX_MOTIV_WEG = 0.005  # Anteil dunkler/farbiger Motivpixel, der höchstens abgeschnitten werden darf
+MAX_MOTIV_WEG = 25  # so viele Motivpixel dürfen höchstens wegfallen (Rauschen) – sonst nicht füllen
 
 
 def _setze_platte(img, platte, feld):
@@ -624,20 +624,22 @@ def _fuelle_flaeche(img, platte, flaeche):
     oben = min(sy * k, nh - fh)
     # Notbremse: Fällt beim Zuschnitt Motiv weg (dunkle oder kräftig farbige Pixel, also
     # Köpfe, Schnäbel, Schwänze), lieber nicht füllen als einen Vogel anschneiden.
-    if _motiv_anteil_weg(p, (links, oben, links + fb, oben + fh)) > MAX_MOTIV_WEG:
+    if _motiv_weg(p, (links, oben, links + fb, oben + fh)) > MAX_MOTIV_WEG:
         return False
     img.paste(p.crop((links, oben, links + fb, oben + fh)), (fx0, fy0))
     return True
 
 
-def _motiv_anteil_weg(p, box):
-    """Anteil der Motivpixel (dunkel oder kräftig farbig), der außerhalb von `box` liegt."""
+def _motiv_weg(p, box, rand=6):
+    """Wie viele Motivpixel (dunkel oder kräftig farbig) außerhalb von `box` liegen oder so
+    dicht an ihrer Kante, dass der Vogel am Rahmen kleben würde (in Pixeln der halben Größe)."""
     k = 2
     klein = p.resize((p.width // k, p.height // k))
     hell = klein.convert("L").getdata()
     satt = klein.convert("HSV").getchannel("S").getdata()
     w = klein.width
     x0, y0, x1, y1 = (v // k for v in box)
+    x0, y0, x1, y1 = x0 + rand, y0 + rand, x1 - rand, y1 - rand
     gesamt = weg = 0
     for i, (l, s) in enumerate(zip(hell, satt)):
         if l < 100 or s > 140:
@@ -645,7 +647,7 @@ def _motiv_anteil_weg(p, box):
             x, y = i % w, i // w
             if not (x0 <= x < x1 and y0 <= y < y1):
                 weg += 1
-    return weg / gesamt if gesamt else 0.0
+    return weg
 
 
 def _feder(p, seitlich, weich=40):
