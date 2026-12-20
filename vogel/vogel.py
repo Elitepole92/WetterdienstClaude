@@ -526,10 +526,10 @@ def papierton(platte):
     return tuple(sorted(p[i] for p in rand)[len(rand) // 2] for i in range(3))
 
 
-MAX_BESCHNITT = 0.35  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
-MAX_MOTIV_VERLUST = 0.12  # und dabei höchstens so viel vom Motiv (gewichtet)
+MAX_BESCHNITT = 0.15  # höchstens so viel der Tafel (je Richtung) darf beim Füllen wegfallen
+MAX_MOTIV_VERLUST = 0.05  # und dabei höchstens so viel vom Motiv (gewichtet)
 MAX_KANTE = 1.5  # Schnittkante nicht durch große, kräftige Motivteile (Kopf, Körper)
-MAX_DUNKEL, MAX_DUNKEL_ANTEIL = 80, 0.03  # dunkle Pixel auf einer Schnittlinie = Vogel getroffen
+MAX_MOTIV_WEG = 0.005  # Anteil dunkler/farbiger Motivpixel, der höchstens abgeschnitten werden darf
 
 
 def _setze_platte(img, platte, feld):
@@ -622,24 +622,30 @@ def _fuelle_flaeche(img, platte, flaeche):
         return False
     links = min(sx * k, nb - fb)
     oben = min(sy * k, nh - fh)
-    # Notbremse: liegen auf einer Schnittlinie dunkle Motivpixel (Kopf, Körper, Schwanz),
-    # lieber nicht füllen als einen Vogel anschneiden
-    grau = p.convert("L")
-    linien = []
-    if links > 0:
-        linien.append((links, oben, links + 1, oben + fh))
-    if links + fb < nb:
-        linien.append((links + fb - 1, oben, links + fb, oben + fh))
-    if oben > 0:
-        linien.append((links, oben, links + fb, oben + 1))
-    if oben + fh < nh:
-        linien.append((links, oben + fh - 1, links + fb, oben + fh))
-    for box in linien:
-        werte = list(grau.crop(box).getdata())
-        if sum(1 for v in werte if v < MAX_DUNKEL) / len(werte) > MAX_DUNKEL_ANTEIL:
-            return False
+    # Notbremse: Fällt beim Zuschnitt Motiv weg (dunkle oder kräftig farbige Pixel, also
+    # Köpfe, Schnäbel, Schwänze), lieber nicht füllen als einen Vogel anschneiden.
+    if _motiv_anteil_weg(p, (links, oben, links + fb, oben + fh)) > MAX_MOTIV_WEG:
+        return False
     img.paste(p.crop((links, oben, links + fb, oben + fh)), (fx0, fy0))
     return True
+
+
+def _motiv_anteil_weg(p, box):
+    """Anteil der Motivpixel (dunkel oder kräftig farbig), der außerhalb von `box` liegt."""
+    k = 2
+    klein = p.resize((p.width // k, p.height // k))
+    hell = klein.convert("L").getdata()
+    satt = klein.convert("HSV").getchannel("S").getdata()
+    w = klein.width
+    x0, y0, x1, y1 = (v // k for v in box)
+    gesamt = weg = 0
+    for i, (l, s) in enumerate(zip(hell, satt)):
+        if l < 100 or s > 140:
+            gesamt += 1
+            x, y = i % w, i // w
+            if not (x0 <= x < x1 and y0 <= y < y1):
+                weg += 1
+    return weg / gesamt if gesamt else 0.0
 
 
 def _feder(p, seitlich, weich=40):
