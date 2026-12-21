@@ -1,20 +1,21 @@
 {
-  "deutsch": "Weißwangengans",
-  "latein": "Branta leucopsis",
+  "deutsch": "Eisvogel",
+  "latein": "Alcedo atthis",
   "zuletzt": "2026-12-18",
-  "tafel": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 291) (6058922287).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands,_nach_einigen_Erfahrungen_entworfen_(Taf._291)_(6058922287).jpg",
+  "tafel": "File:British birds (1915) (19795674093).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795674093).jpg",
   "bewertung": {
-    "detail": 0.296,
-    "farbe": 0.334,
-    "fuellung": 0.851,
-    "gesamt": 14.95,
+    "detail": 0.279,
+    "farbe": 0.608,
+    "fuellung": 0.726,
+    "gesamt": 21.18,
     "inseln": 1
   },
-  "stand": "20.12. 10:22 Uhr",
-  "vogel_am": "2026-12-20",
-  "slot": "2026-12-20 03",
+  "stand": "21.12. 03:03 Uhr",
+  "vogel_am": "2026-12-21",
+  "slot": "2026-12-21 03",
   "verlauf": [
+    "Alcedo atthis",
     "Branta leucopsis",
     "Ardea alba",
     "Turdus merula",
@@ -33,7 +34,6 @@
     "Carduelis carduelis",
     "Regulus ignicapilla",
     "Falco tinnunculus",
-    "Bucephala clangula",
-    "Larus argentatus"
+    "Bucephala clangula"
   ]
 }
