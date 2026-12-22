@@ -1,20 +1,21 @@
 {
-  "deutsch": "Eisvogel",
-  "latein": "Alcedo atthis",
+  "deutsch": "Blässgans",
+  "latein": "Anser albifrons",
   "zuletzt": "2026-12-18",
-  "tafel": "File:British birds (1915) (19795674093).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795674093).jpg",
+  "tafel": "File:Anser albifrons 1921.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Anser_albifrons_1921.jpg",
   "bewertung": {
-    "detail": 0.279,
-    "farbe": 0.608,
-    "fuellung": 0.726,
-    "gesamt": 21.18,
+    "detail": 0.312,
+    "farbe": 0.853,
+    "fuellung": 0.607,
+    "gesamt": 25.18,
     "inseln": 1
   },
-  "stand": "21.12. 03:03 Uhr",
-  "vogel_am": "2026-12-21",
-  "slot": "2026-12-21 03",
+  "stand": "22.12. 03:03 Uhr",
+  "vogel_am": "2026-12-22",
+  "slot": "2026-12-22 03",
   "verlauf": [
+    "Anser albifrons",
     "Alcedo atthis",
     "Branta leucopsis",
     "Ardea alba",
@@ -33,7 +34,6 @@
     "Tyto alba",
     "Carduelis carduelis",
     "Regulus ignicapilla",
-    "Falco tinnunculus",
-    "Bucephala clangula"
+    "Falco tinnunculus"
   ]
 }
