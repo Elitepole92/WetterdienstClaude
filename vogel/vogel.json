@@ -1,20 +1,21 @@
 {
-  "deutsch": "Blässgans",
-  "latein": "Anser albifrons",
-  "zuletzt": "2026-12-18",
-  "tafel": "File:Anser albifrons 1921.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Anser_albifrons_1921.jpg",
+  "deutsch": "Kormoran",
+  "latein": "Phalacrocorax carbo",
+  "zuletzt": "2026-12-22",
+  "tafel": "File:Wilhelm von Wright - Phalacrocorax carbo.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Wilhelm_von_Wright_-_Phalacrocorax_carbo.jpg",
   "bewertung": {
-    "detail": 0.312,
-    "farbe": 0.853,
-    "fuellung": 0.607,
-    "gesamt": 25.18,
+    "detail": 0.226,
+    "farbe": 0.636,
+    "fuellung": 0.958,
+    "gesamt": 25.81,
     "inseln": 1
   },
-  "stand": "22.12. 03:03 Uhr",
-  "vogel_am": "2026-12-22",
-  "slot": "2026-12-22 03",
+  "stand": "23.12. 03:03 Uhr",
+  "vogel_am": "2026-12-23",
+  "slot": "2026-12-23 03",
   "verlauf": [
+    "Phalacrocorax carbo",
     "Anser albifrons",
     "Alcedo atthis",
     "Branta leucopsis",
@@ -33,7 +34,6 @@
     "Lanius excubitor",
     "Tyto alba",
     "Carduelis carduelis",
-    "Regulus ignicapilla",
-    "Falco tinnunculus"
+    "Regulus ignicapilla"
   ]
 }
