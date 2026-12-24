@@ -283,7 +283,10 @@ def beste_tafel(art):
                 or k["bewertung"]["inseln"] >= 5  # Eier- oder Sammeltafel
                 or k["bewertung"].get("rand", 0) > MAX_RAND):  # Vogel stößt an den Bildrand
             continue
-        if not beste or k["bewertung"]["gesamt"] > beste[0]["bewertung"]["gesamt"]:
+        # Tafeln bekannter Vogelmaler zuerst; allgemeine Bildbände (oft Sammeltafeln mit vielen
+        # Arten) nur, wenn es von den Malern nichts Brauchbares gibt
+        rang = (bool(k.get("werk")), k["bewertung"]["gesamt"])
+        if not beste or rang > (bool(beste[0].get("werk")), beste[0]["bewertung"]["gesamt"]):
             beste = (k, bild)
     if beste:
         beste[0]["verglichen"] = verglichen
