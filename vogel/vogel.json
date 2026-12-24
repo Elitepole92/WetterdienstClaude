@@ -2,16 +2,17 @@
   "deutsch": "Graureiher",
   "latein": "Ardea cinerea",
   "zuletzt": "2026-12-18",
-  "tafel": "File:British birds (1915) (20390434076).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(20390434076).jpg",
+  "tafel": "File:Cassell's natural history (Figure(s)) (7050791197).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Cassell%27s_natural_history_(Figure(s))_(7050791197).jpg",
   "bewertung": {
-    "detail": 0.252,
-    "farbe": 0.684,
-    "fuellung": 0.647,
-    "gesamt": 22.18,
-    "inseln": 1
+    "farbe": 0.645,
+    "detail": 0.297,
+    "fuellung": 0.858,
+    "inseln": 1,
+    "rand": 0.054,
+    "gesamt": 19.13
   },
-  "stand": "24.12. 10:05 Uhr",
+  "stand": "24.12. 10:06 Uhr",
   "vogel_am": "2026-12-24",
   "slot": "2026-12-24 03",
   "verlauf": [
