@@ -59,6 +59,7 @@ WERKE = [
 SUCHWERKE = ["Gould", "Keulemans", "Thorburn", "Lilford", "von Wright", "Naumann", "Frohawk"]
 MIN_FARBE = 0.15      # mittlere Sättigung der Zeichnung; darunter gilt sie als nicht farbig
 MIN_FUELLUNG = 0.35   # darunter bliebe zu viel Leerraum (z. B. Panoramen)
+MAX_RAND = 0.12       # mehr Motiv an einer Bildkante: Vogel stößt an den Rand, Tafel verwerfen
 MAX_KANDIDATEN = 6    # so viele Tafeln pro Art herunterladen und bewerten
 SPERRWOERTER = ("egg", "eier", "oolog", "skelet", "skull", "schädel", "map", "karte",
                 "nest", "feder", "feather", "stamp", "briefmarke", "photo", "sketch", "skizze")
@@ -222,11 +223,27 @@ def bewerte(platte, kandidat):
     detail = sum(1 for k, m in zip(kanten, maske) if m and k > 48) / n
     fuellung = p.width * p.height / (fb * fh)
     inseln = zaehle_inseln(p)
+    rand = motiv_am_rand(p)
     # Füllung stark gewichtet: hohe Tafeln nutzen das hohe Bildfeld, breite lassen Leerraum
     gesamt = (kandidat["punkte"] * 0.5 + farbe * 20 + fuellung * 12 - detail * 15
-              - (inseln - 1) * 3)
+              - (inseln - 1) * 3 - rand * 30)
     return {"farbe": round(farbe, 3), "detail": round(detail, 3),
-            "fuellung": round(fuellung, 3), "inseln": inseln, "gesamt": round(gesamt, 2)}
+            "fuellung": round(fuellung, 3), "inseln": inseln, "rand": round(rand, 3),
+            "gesamt": round(gesamt, 2)}
+
+
+def motiv_am_rand(p, band=3):
+    """Anteil Motivpixel (dunkel oder kräftig farbig) an der schlimmsten der vier Kanten. Hoch
+    heißt: Ein Vogel stößt schon in der Vorlage an den Bildrand (z. B. abgeschnittener Kopf)."""
+    hell = p.convert("L").load()
+    satt = p.convert("HSV").getchannel("S").load()
+    w, h = p.size
+    kanten = [[(x, y) for x in range(w) for y in range(band)],
+              [(x, y) for x in range(w) for y in range(h - band, h)],
+              [(x, y) for y in range(h) for x in range(band)],
+              [(x, y) for y in range(h) for x in range(w - band, w)]]
+    return max(sum(1 for x, y in k if hell[x, y] < 100 or satt[x, y] > 140) / len(k)
+               for k in kanten)
 
 
 def zaehle_inseln(p, raster=60):
@@ -263,7 +280,8 @@ def beste_tafel(art):
         print(f"  {k['bewertung']}  {k['datei']}")
         verglichen.append({"datei": k["datei"], **k["bewertung"]})
         if (k["bewertung"]["farbe"] < MIN_FARBE or k["bewertung"]["fuellung"] < MIN_FUELLUNG
-                or k["bewertung"]["inseln"] >= 5):  # Eier- oder Sammeltafel
+                or k["bewertung"]["inseln"] >= 5  # Eier- oder Sammeltafel
+                or k["bewertung"].get("rand", 0) > MAX_RAND):  # Vogel stößt an den Bildrand
             continue
         if not beste or k["bewertung"]["gesamt"] > beste[0]["bewertung"]["gesamt"]:
             beste = (k, bild)
