@@ -1,20 +1,21 @@
 {
-  "deutsch": "Kormoran",
-  "latein": "Phalacrocorax carbo",
-  "zuletzt": "2026-12-22",
-  "tafel": "File:Wilhelm von Wright - Phalacrocorax carbo.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Wilhelm_von_Wright_-_Phalacrocorax_carbo.jpg",
+  "deutsch": "Graureiher",
+  "latein": "Ardea cinerea",
+  "zuletzt": "2026-12-18",
+  "tafel": "File:British birds (1915) (20390434076).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(20390434076).jpg",
   "bewertung": {
-    "detail": 0.226,
-    "farbe": 0.636,
-    "fuellung": 0.958,
-    "gesamt": 25.81,
+    "detail": 0.252,
+    "farbe": 0.684,
+    "fuellung": 0.647,
+    "gesamt": 22.18,
     "inseln": 1
   },
-  "stand": "23.12. 03:03 Uhr",
-  "vogel_am": "2026-12-23",
-  "slot": "2026-12-23 03",
+  "stand": "24.12. 03:03 Uhr",
+  "vogel_am": "2026-12-24",
+  "slot": "2026-12-24 03",
   "verlauf": [
+    "Ardea cinerea",
     "Phalacrocorax carbo",
     "Anser albifrons",
     "Alcedo atthis",
@@ -33,7 +34,6 @@
     "Columba palumbus",
     "Lanius excubitor",
     "Tyto alba",
-    "Carduelis carduelis",
-    "Regulus ignicapilla"
+    "Carduelis carduelis"
   ]
 }
