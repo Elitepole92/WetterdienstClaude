@@ -448,7 +448,7 @@ def stelle_frei(platte):
     x0, x1 = _groesster_block(spalten, luecke=8)
     if x1 <= x0 or y1 <= y0:
         return platte
-    rand = 6
+    rand = 12
     box = (max(0, x0 - rand), max(0, y0 - rand), min(w, x1 + rand), min(h, y1 + rand))
     return ohne_beschriftung(platte.crop(tuple(int(v / f) for v in box)))
 
@@ -486,7 +486,14 @@ def ohne_beschriftung(platte, leer=0.02, luecke=3, anteil=0.15):
     while bis < len(bloecke) - 1 and bloecke[bis + 1][2] >= anteil * bloecke[haupt][2]:
         bis += 1
     oben, unten = bloecke[von][0], bloecke[bis][1]
-    rand = 4
+    # Wieder erweitern, solange noch irgendetwas am Block hängt: dünne Kopf-, Schnabel- oder
+    # Schwanzspitzen haben wenig Inhalt pro Zeile, gehören aber zur Zeichnung. Abgesetzte
+    # Beschriftung bleibt draußen, weil davor echte Leerzeilen liegen.
+    while oben > 0 and zeilen[oben - 1] > 0.002:
+        oben -= 1
+    while unten < h and zeilen[unten] > 0.002:
+        unten += 1
+    rand = 8
     return platte.crop((0, int(max(0, oben - rand) / f), platte.width,
                         int(min(h, unten + rand) / f)))
 
