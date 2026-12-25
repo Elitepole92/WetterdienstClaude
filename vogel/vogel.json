@@ -1,21 +1,21 @@
 {
-  "deutsch": "Graureiher",
-  "latein": "Ardea cinerea",
-  "zuletzt": "2026-12-18",
-  "tafel": "File:Johann Andreas Naumann's ... Naturgeschichte der Vögel Deutschlands, nach einigen Erfahrungen entworfen (Taf. 220) (6059445100).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Johann_Andreas_Naumann%27s_..._Naturgeschichte_der_V%C3%B6gel_Deutschlands,_nach_einigen_Erfahrungen_entworfen_(Taf._220)_(6059445100).jpg",
+  "deutsch": "Silbermöwe",
+  "latein": "Larus argentatus",
+  "zuletzt": "2026-12-24",
+  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (Plate XXIII) (20132195059).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(Plate_XXIII)_(20132195059).jpg",
   "bewertung": {
-    "farbe": 0.241,
-    "detail": 0.355,
-    "fuellung": 0.924,
-    "inseln": 1,
-    "rand": 0.0,
-    "gesamt": 13.08
+    "detail": 0.232,
+    "farbe": 0.673,
+    "fuellung": 0.434,
+    "gesamt": 19.69,
+    "inseln": 1
   },
-  "stand": "24.12. 10:08 Uhr",
-  "vogel_am": "2026-12-24",
-  "slot": "2026-12-24 03",
+  "stand": "25.12. 03:03 Uhr",
+  "vogel_am": "2026-12-25",
+  "slot": "2026-12-25 03",
   "verlauf": [
+    "Larus argentatus",
     "Ardea cinerea",
     "Phalacrocorax carbo",
     "Anser albifrons",
@@ -34,7 +34,6 @@
     "Mergus merganser",
     "Columba palumbus",
     "Lanius excubitor",
-    "Tyto alba",
-    "Carduelis carduelis"
+    "Tyto alba"
   ]
 }
