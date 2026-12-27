@@ -1,20 +1,21 @@
 {
-  "deutsch": "Lachmöwe",
-  "latein": "Chroicocephalus ridibundus",
+  "deutsch": "Schwanzmeise",
+  "latein": "Aegithalos caudatus",
   "zuletzt": "2026-12-24",
-  "tafel": "File:British birds (1915) (20408084552).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(20408084552).jpg",
+  "tafel": "File:A chapter on birds (Pl. 11) (9092013269).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:A_chapter_on_birds_(Pl._11)_(9092013269).jpg",
   "bewertung": {
-    "detail": 0.2,
-    "farbe": 0.515,
-    "fuellung": 0.83,
-    "gesamt": 18.77,
-    "inseln": 2
+    "detail": 0.305,
+    "farbe": 0.79,
+    "fuellung": 0.909,
+    "gesamt": 26.62,
+    "inseln": 1
   },
-  "stand": "26.12. 03:03 Uhr",
-  "vogel_am": "2026-12-26",
-  "slot": "2026-12-26 03",
+  "stand": "27.12. 03:03 Uhr",
+  "vogel_am": "2026-12-27",
+  "slot": "2026-12-27 03",
   "verlauf": [
+    "Aegithalos caudatus",
     "Chroicocephalus ridibundus",
     "Larus argentatus",
     "Ardea cinerea",
@@ -33,7 +34,6 @@
     "Streptopelia decaocto",
     "Chloris chloris",
     "Mergus merganser",
-    "Columba palumbus",
-    "Lanius excubitor"
+    "Columba palumbus"
   ]
 }
