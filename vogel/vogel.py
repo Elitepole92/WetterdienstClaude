@@ -26,6 +26,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import ranken
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 HIER = Path(__file__).resolve().parent
@@ -397,8 +398,18 @@ def seite(platte, art, wetter=None):
     # Text nie den Vogel.
     spruch = bool(wetter and wetter.get("spruch"))
     oben_frei = _wetter_hoehe(d, wetter, SPRUCH_BREITE) + 24 if spruch else 0
-    _setze_platte(img, auf_papier(stelle_frei(platte)),
-                  (FELD[0], FELD[1] + oben_frei, FELD[2], unten))
+    platte = auf_papier(stelle_frei(platte))
+    feld = (FELD[0], FELD[1] + oben_frei, FELD[2], unten)
+    box = _setze_platte(img, platte, feld)
+    if box:  # Tafel füllt die Fläche nicht: freien Platz mit Rankenwerk in ihren Farben füllen
+        bx0, by0, bx1, by1 = box
+        luft = 6
+        ranken.zeichne(img, [
+            (12, feld[1] - 2, BREITE - 12, by0 - luft, "oben"),
+            (12, by1 + luft, BREITE - 12, unten - 2, "unten"),
+            (12, by0, bx0 - luft, by1, "links"),
+            (bx1 + luft, by0, BREITE - 12, by1, "rechts"),
+        ], platte, PAPIER, SEPIA, art["latein"])
     if spruch:
         _wetter_kopf(img, wetter)
     rahmen(d, BREITE, HOEHE, 4)
@@ -562,14 +573,17 @@ MAX_MOTIV_WEG = 25  # so viele Motivpixel dürfen höchstens wegfallen (Rauschen
 
 def _setze_platte(img, platte, feld):
     x0, y0, x1, y1 = feld
+    """Setzt die Tafel ins Feld. Rückgabe: ihr Rechteck (x0, y0, x1, y1) auf der Seite, oder
+    None, wenn sie die ganze Fläche füllt."""
     if _fuelle_flaeche(img, platte, (4, 4, img.width - 4, y1 + 2)):
-        return
+        return None
     p = platte
     faktor = min((x1 - x0) / p.width, (y1 - y0) / p.height)
     p = p.resize((int(p.width * faktor), int(p.height * faktor)), Image.LANCZOS)
     p = p.crop((3, 3, p.width - 3, p.height - 3))  # feine Randlinien der Vorlage weg
     x = x0 + (x1 - x0 - p.width) // 2
     y = y0 + (y1 - y0 - p.height) // 2
+    box = (x, y, x + p.width, y + p.height)
     # Bleibt seitlich oder oben/unten Platz, läuft der Bildhintergrund bis zum Rahmen
     # (unten bis zur Linie über der Unterschrift) aus
     links, rechts = x - 5, img.width - 5 - (x + p.width)
@@ -604,6 +618,7 @@ def _setze_platte(img, platte, feld):
     ImageDraw.Draw(maske).rectangle((rx, ry, p.width - rx, p.height - ry), fill=255)
     maske = maske.filter(ImageFilter.GaussianBlur(weich / 2))
     img.paste(p, (x, y), maske)
+    return box
 
 
 def _fuelle_flaeche(img, platte, flaeche):
