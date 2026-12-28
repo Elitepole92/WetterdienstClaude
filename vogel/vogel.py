@@ -400,16 +400,10 @@ def seite(platte, art, wetter=None):
     oben_frei = _wetter_hoehe(d, wetter, SPRUCH_BREITE) + 24 if spruch else 0
     platte = auf_papier(stelle_frei(platte))
     feld = (FELD[0], FELD[1] + oben_frei, FELD[2], unten)
-    box = _setze_platte(img, platte, feld)
-    if box:  # Tafel füllt die Fläche nicht: freien Platz mit Rankenwerk in ihren Farben füllen
-        bx0, by0, bx1, by1 = box
-        luft = 6
-        ranken.zeichne(img, [
-            (12, feld[1] - 2, BREITE - 12, by0 - luft, "oben"),
-            (12, by1 + luft, BREITE - 12, unten - 2, "unten"),
-            (12, by0, bx0 - luft, by1, "links"),
-            (bx1 + luft, by0, BREITE - 12, by1, "rechts"),
-        ], platte, PAPIER, SEPIA, art["latein"])
+    motiv = _setze_platte(img, platte, feld)
+    if motiv:  # Tafel füllt die Fläche nicht: Ranken wachsen aus dem Motiv in den freien Platz
+        ranken.wachse(img, motiv, (13, feld[1] - 1, BREITE - 13, unten),
+                      platte, PAPIER, SEPIA, art["latein"])
     if spruch:
         _wetter_kopf(img, wetter)
     rahmen(d, BREITE, HOEHE, 4)
@@ -573,8 +567,8 @@ MAX_MOTIV_WEG = 25  # so viele Motivpixel dürfen höchstens wegfallen (Rauschen
 
 def _setze_platte(img, platte, feld):
     x0, y0, x1, y1 = feld
-    """Setzt die Tafel ins Feld. Rückgabe: ihr Rechteck (x0, y0, x1, y1) auf der Seite, oder
-    None, wenn sie die ganze Fläche füllt."""
+    """Setzt die Tafel ins Feld. Rückgabe: Maske in Seitengröße, wo jetzt Motiv liegt – oder
+    None, wenn die Tafel die ganze Fläche füllt."""
     if _fuelle_flaeche(img, platte, (4, 4, img.width - 4, y1 + 2)):
         return None
     p = platte
@@ -583,8 +577,17 @@ def _setze_platte(img, platte, feld):
     p = p.crop((3, 3, p.width - 3, p.height - 3))  # feine Randlinien der Vorlage weg
     x = x0 + (x1 - x0 - p.width) // 2
     y = y0 + (y1 - y0 - p.height) // 2
-    box = (x, y, x + p.width, y + p.height)
-    # Bleibt seitlich oder oben/unten Platz, läuft der Bildhintergrund bis zum Rahmen
+    motiv = Image.new("L", img.size, 0)
+    form = _freiform(p)
+    if form:
+        # Tafel mit Papiergrund: nur das Motiv einsetzen, unregelmäßig auslaufend – das
+        # Rechteck der Vorlage erscheint gar nicht erst, also gibt es auch keine Kante.
+        alpha, kern = form
+        img.paste(p, (x, y), alpha)
+        motiv.paste(kern, (x, y))
+        return motiv
+    motiv.paste(255, (x, y, x + p.width, y + p.height))
+    # Vollflächig gemalte Tafel: Bleibt seitlich oder oben/unten Platz, läuft der Bildhintergrund bis zum Rahmen
     # (unten bis zur Linie über der Unterschrift) aus
     links, rechts = x - 5, img.width - 5 - (x + p.width)
     oben, unten = y - 5, y1 + 2 - (y + p.height)
@@ -618,7 +621,35 @@ def _setze_platte(img, platte, feld):
     ImageDraw.Draw(maske).rectangle((rx, ry, p.width - rx, p.height - ry), fill=255)
     maske = maske.filter(ImageFilter.GaussianBlur(weich / 2))
     img.paste(p, (x, y), maske)
-    return box
+    return motiv
+
+
+def _freiform(p):
+    """Für Tafeln mit Papiergrund: (alpha, kern). alpha folgt dem Motiv und läuft mit
+    unregelmäßigem Saum ins Papier aus; kern markiert das eigentliche Motiv. None, wenn die
+    Tafel bis an den Rand bemalt ist (dann taugt nur der Farbverlauf)."""
+    w, h = p.size
+    r, g, b = ImageChops.difference(p, Image.new("RGB", p.size, PAPIER)).split()
+    matte = ImageChops.lighter(ImageChops.lighter(r, g), b).filter(ImageFilter.GaussianBlur(0.8))
+    matte = matte.point(lambda v: max(0, min(255, (v - 14) * 255 // 46)))
+    fest = matte.point(lambda v: 255 if v > 90 else 0)
+    # Anteil des Tafelrands, der bemalt ist: hoch = Bild reicht bis an die Kante
+    rand = [fest.getpixel((x, y)) for x in range(0, w, 3) for y in (2, h - 3)] + \
+           [fest.getpixel((x, y)) for y in range(0, h, 3) for x in (2, w - 3)]
+    if sum(1 for v in rand if v) / len(rand) > 0.3:
+        return None
+    feld = fest.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(12))
+    rauschen = Image.effect_noise((w // 24 + 2, h // 24 + 2), 60).resize((w, h), Image.BICUBIC)
+    saum = ImageChops.add(feld, rauschen, 1, -128)
+    saum = saum.point(lambda v: max(0, min(255, (v - 36) * 255 // 70)))
+    stuetze = fest.filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(6))
+    saum = ImageChops.darker(saum, stuetze).filter(ImageFilter.GaussianBlur(2))
+    # am Rechteckrand der Vorlage sicher auf null, falls das Motiv dort doch anstößt
+    kante = Image.new("L", p.size, 0)
+    ImageDraw.Draw(kante).rectangle((8, 8, w - 9, h - 9), fill=255)
+    saum = ImageChops.darker(saum, kante.filter(ImageFilter.GaussianBlur(5)))
+    kern = fest.filter(ImageFilter.MaxFilter(3))
+    return saum, kern
 
 
 def _fuelle_flaeche(img, platte, flaeche):
