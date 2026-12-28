@@ -1,20 +1,21 @@
 {
-  "deutsch": "Schwanzmeise",
-  "latein": "Aegithalos caudatus",
-  "zuletzt": "2026-12-24",
-  "tafel": "File:A chapter on birds (Pl. 11) (9092013269).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:A_chapter_on_birds_(Pl._11)_(9092013269).jpg",
+  "deutsch": "Fasan",
+  "latein": "Phasianus colchicus",
+  "zuletzt": "2026-12-26",
+  "tafel": "File:BirdsAsiaJohnGoVIIGoul 0152.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoVIIGoul_0152.jpg",
   "bewertung": {
-    "detail": 0.305,
-    "farbe": 0.79,
-    "fuellung": 0.909,
-    "gesamt": 26.62,
+    "detail": 0.328,
+    "farbe": 0.653,
+    "fuellung": 0.469,
+    "gesamt": 18.28,
     "inseln": 1
   },
-  "stand": "27.12. 03:03 Uhr",
-  "vogel_am": "2026-12-27",
-  "slot": "2026-12-27 03",
+  "stand": "28.12. 03:03 Uhr",
+  "vogel_am": "2026-12-28",
+  "slot": "2026-12-28 03",
   "verlauf": [
+    "Phasianus colchicus",
     "Aegithalos caudatus",
     "Chroicocephalus ridibundus",
     "Larus argentatus",
@@ -33,7 +34,6 @@
     "Fringilla coelebs",
     "Streptopelia decaocto",
     "Chloris chloris",
-    "Mergus merganser",
-    "Columba palumbus"
+    "Mergus merganser"
   ]
 }
