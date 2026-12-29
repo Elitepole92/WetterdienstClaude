@@ -1,20 +1,21 @@
 {
-  "deutsch": "Fasan",
-  "latein": "Phasianus colchicus",
-  "zuletzt": "2026-12-26",
-  "tafel": "File:BirdsAsiaJohnGoVIIGoul 0152.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoVIIGoul_0152.jpg",
+  "deutsch": "Felsentaube",
+  "latein": "Columba livia",
+  "zuletzt": "2026-12-27",
+  "tafel": "File:Columba livia by Naumann.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Columba_livia_by_Naumann.jpg",
   "bewertung": {
-    "detail": 0.328,
-    "farbe": 0.653,
-    "fuellung": 0.469,
-    "gesamt": 18.28,
+    "detail": 0.255,
+    "farbe": 0.49,
+    "fuellung": 0.737,
+    "gesamt": 18.32,
     "inseln": 1
   },
-  "stand": "28.12. 10:31 Uhr",
-  "vogel_am": "2026-12-28",
-  "slot": "2026-12-28 03",
+  "stand": "29.12. 03:03 Uhr",
+  "vogel_am": "2026-12-29",
+  "slot": "2026-12-29 03",
   "verlauf": [
+    "Columba livia",
     "Phasianus colchicus",
     "Aegithalos caudatus",
     "Chroicocephalus ridibundus",
@@ -33,7 +34,6 @@
     "Erithacus rubecula",
     "Fringilla coelebs",
     "Streptopelia decaocto",
-    "Chloris chloris",
-    "Mergus merganser"
+    "Chloris chloris"
   ]
 }
