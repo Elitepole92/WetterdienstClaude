@@ -1,20 +1,21 @@
 {
-  "deutsch": "Felsentaube",
-  "latein": "Columba livia",
+  "deutsch": "Reiherente",
+  "latein": "Aythya fuligula",
   "zuletzt": "2026-12-27",
-  "tafel": "File:Columba livia by Naumann.jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Columba_livia_by_Naumann.jpg",
+  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (20549983020).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(20549983020).jpg",
   "bewertung": {
-    "detail": 0.255,
-    "farbe": 0.49,
-    "fuellung": 0.737,
-    "gesamt": 18.32,
+    "detail": 0.225,
+    "farbe": 0.731,
+    "fuellung": 0.829,
+    "gesamt": 25.69,
     "inseln": 1
   },
-  "stand": "29.12. 03:03 Uhr",
-  "vogel_am": "2026-12-29",
-  "slot": "2026-12-29 03",
+  "stand": "30.12. 03:03 Uhr",
+  "vogel_am": "2026-12-30",
+  "slot": "2026-12-30 03",
   "verlauf": [
+    "Aythya fuligula",
     "Columba livia",
     "Phasianus colchicus",
     "Aegithalos caudatus",
@@ -33,7 +34,6 @@
     "Turdus pilaris",
     "Erithacus rubecula",
     "Fringilla coelebs",
-    "Streptopelia decaocto",
-    "Chloris chloris"
+    "Streptopelia decaocto"
   ]
 }
