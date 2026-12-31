@@ -46,7 +46,7 @@ FEEDS = [
     # (Kürzel, Quellenangabe, Feed-URL)
     ("webb", "ESA/Webb", "https://esawebb.org/images/feed/"),
     ("hubble", "ESA/Hubble", "https://esahubble.org/images/feed/"),
-    ("eso", "ESO", "https://www.eso.org/public/images/potw/feed/"),
+    ("eso", "ESO", "https://www.eso.org/public/images/feed/"),
     ("noirlab", "NOIRLab", "https://noirlab.edu/public/images/feed/"),
 ]
 APOD = "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=8"
@@ -55,6 +55,12 @@ HUBBLE_ARCHIV = "https://cdn.esahubble.org/archives/images/screen/{id}.jpg"
 KEIN_HIMMEL = re.compile(r"\b(telescope|observatory|dome|antenna|staff|team|visit|ceremony|"
                          r"artist|illustration|impression|logo|infographic|poster|mirror|"
                          r"construction|launch|spectrum|diagram|annotated|sunset|sunrise)\b", re.I)
+# ESO und NOIRLab zeigen oft Teleskope und Landschaften; von dort nur, was am Titel klar als
+# Himmelsobjekt erkennbar ist. Webb und Hubble liefern ohnehin fast nur Himmelsaufnahmen.
+HIMMEL = re.compile(r"\b(nebula|galax\w*|cluster|supernova|comet|planet\w*|jupiter|saturn|mars|"
+                    r"moon|star\w*|stellar|cosmic|milky way|quasar|pulsar|black hole|ngc|messier|"
+                    r"m\d{1,3}|ic ?\d+|orion|andromeda|magellanic|pillars|protostar|aurora)\b", re.I)
+NUR_HIMMEL = ("eso", "noirlab")
 
 
 def hole(url, versuche=3, grenze=40_000_000):
@@ -102,7 +108,10 @@ def aus_feed(kuerzel, quelle, url):
 def aus_apod():
     """Neueste NASA-Bilder des Tages – nur Fotos ohne Copyright-Vermerk."""
     eintraege = []
-    for e in json.loads(hole(APOD)):
+    alle = json.loads(hole(APOD))
+    print(f"apod: {len(alle)} Tage gelesen, davon "
+          f"{sum(1 for e in alle if text(e.get('copyright')))} mit Copyright-Vermerk")
+    for e in alle:
         if e.get("media_type") != "image" or text(e.get("copyright")) or not e.get("hdurl"):
             continue
         bild = re.sub(r"([?&])w=\d+", r"\g<1>w=1400", e["hdurl"])
@@ -230,8 +239,10 @@ def main():
         print(f"apod: nicht lesbar ({e})", file=sys.stderr)
 
     frisch = [k for k in kandidaten if k["id"] not in verlauf
-              and not KEIN_HIMMEL.search(k["titel"])]
-    frisch.sort(key=lambda k: k["datum"], reverse=True)
+              and not KEIN_HIMMEL.search(k["titel"])
+              and (k["herkunft"] not in NUR_HIMMEL or HIMMEL.search(k["titel"]))]
+    # Neueste zuerst; bei gleichem Alter Webb, Hubble und NASA vor ESO und NOIRLab
+    frisch.sort(key=lambda k: (k["datum"], k["herkunft"] not in NUR_HIMMEL), reverse=True)
     # Reserve ans Ende: Archivbilder, falls die Feeds nichts Neues (oder gar nichts) liefern
     frisch += [k for k in aus_archiv(rng) if k["id"] not in verlauf]
 
