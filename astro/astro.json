@@ -1,23 +1,25 @@
 {
   "bilder": [
     {
-      "id": "hubble:potm2612a",
-      "titel": "The darker side of star formation",
-      "datum": "2026-12-15",
+      "id": "hubble:potm2611a",
+      "titel": "New view of NGC 4394 raises the bar",
+      "datum": "2026-11-24",
       "quelle": "ESA/Hubble",
-      "bild": "https://cdn.esahubble.org/archives/images/screen/potm2612a.jpg"
+      "bild": "https://cdn.esahubble.org/archives/images/screen/potm2611a.jpg"
     },
     {
-      "id": "webb:potm2611b",
-      "titel": "Planetary nebula in the Carina Nebula",
-      "datum": "2026-12-03",
+      "id": "webb:weic2624a",
+      "titel": "Cassiopeia A (MIRI image)",
+      "datum": "2026-11-23",
       "quelle": "ESA/Webb",
-      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2611b.jpg"
+      "bild": "https://cdn.esawebb.org/archives/images/screen/weic2624a.jpg"
     }
   ],
-  "stand": "31.12. 18:00 Uhr",
+  "stand": "31.12. 18:01 Uhr",
   "astro_am": "2026-12-31",
   "verlauf": [
+    "hubble:potm2611a",
+    "webb:weic2624a",
     "hubble:potm2612a",
     "webb:potm2611b",
     "webb:potm2612a",
