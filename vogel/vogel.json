@@ -1,20 +1,21 @@
 {
-  "deutsch": "Reiherente",
-  "latein": "Aythya fuligula",
+  "deutsch": "Turmfalke",
+  "latein": "Falco tinnunculus",
   "zuletzt": "2026-12-27",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (20549983020).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(20549983020).jpg",
+  "tafel": "File:FalcoKeulemans.jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:FalcoKeulemans.jpg",
   "bewertung": {
-    "detail": 0.225,
-    "farbe": 0.731,
-    "fuellung": 0.829,
-    "gesamt": 25.69,
+    "detail": 0.293,
+    "farbe": 0.586,
+    "fuellung": 0.992,
+    "gesamt": 23.72,
     "inseln": 1
   },
-  "stand": "30.12. 03:03 Uhr",
-  "vogel_am": "2026-12-30",
-  "slot": "2026-12-30 03",
+  "stand": "31.12. 08:08 Uhr",
+  "vogel_am": "2026-12-31",
+  "slot": "2026-12-31 03",
   "verlauf": [
+    "Falco tinnunculus",
     "Aythya fuligula",
     "Columba livia",
     "Phasianus colchicus",
@@ -33,7 +34,6 @@
     "Corvus corone",
     "Turdus pilaris",
     "Erithacus rubecula",
-    "Fringilla coelebs",
-    "Streptopelia decaocto"
+    "Fringilla coelebs"
   ]
 }
