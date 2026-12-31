@@ -1,0 +1,24 @@
+{
+  "bilder": [
+    {
+      "id": "noirlab:iotw2652a",
+      "titel": "Moonset, Moonrise",
+      "datum": "2026-12-30",
+      "quelle": "NOIRLab",
+      "bild": "https://storage.noirlab.edu/media/archives/images/screen/iotw2652a.jpg"
+    },
+    {
+      "id": "eso:potw2652a",
+      "titel": "Rise and shine",
+      "datum": "2026-12-28",
+      "quelle": "ESO",
+      "bild": "https://cdn.eso.org/images/screen/potw2652a.jpg"
+    }
+  ],
+  "stand": "31.12. 10:31 Uhr",
+  "astro_am": "2026-12-31",
+  "verlauf": [
+    "noirlab:iotw2652a",
+    "eso:potw2652a"
+  ]
+}
