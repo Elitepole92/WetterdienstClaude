@@ -43,24 +43,23 @@ HELL, GOLD = (244, 234, 211), (201, 184, 120)
 VERLAUF_LAENGE = 120                  # so viele gezeigte Bilder merken (2 pro Tag)
 
 FEEDS = [
-    # (Kürzel, Quellenangabe, Feed-URL)
+    # (Kürzel, Quellenangabe, Feed-URL) – kuratierte Reihen zuerst, sie zeigen fast nur
+    # sehenswerte Himmelsaufnahmen; die allgemeinen Feeds enthalten auch Grafiken
+    ("webb", "ESA/Webb", "https://esawebb.org/images/potm/feed/"),
     ("webb", "ESA/Webb", "https://esawebb.org/images/feed/"),
     ("hubble", "ESA/Hubble", "https://esahubble.org/images/feed/"),
-    ("eso", "ESO", "https://www.eso.org/public/images/feed/"),
-    ("noirlab", "NOIRLab", "https://noirlab.edu/public/images/feed/"),
 ]
+# Aus den allgemeinen Feeds nur Hauptbilder: Bild des Monats/der Woche und das jeweils erste
+# Bild einer Pressemitteilung (…a); die weiteren (…b, …c) sind meist Diagramme und Karten
+HAUPTBILD = re.compile(r":(potm\d+[a-z]?|potw\d+[a-z]?|[a-z]+\d{4}a)$")
 APOD = "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=8"
 HUBBLE_ARCHIV = "https://cdn.esahubble.org/archives/images/screen/{id}.jpg"
 # Motive, die keine Himmelsaufnahme sind (Gebäude, Personen, Grafiken) – grob am Titel erkannt
 KEIN_HIMMEL = re.compile(r"\b(telescope|observatory|dome|antenna|staff|team|visit|ceremony|"
                          r"artist|illustration|impression|logo|infographic|poster|mirror|"
-                         r"construction|launch|spectrum|diagram|annotated|sunset|sunrise)\b", re.I)
-# ESO und NOIRLab zeigen oft Teleskope und Landschaften; von dort nur, was am Titel klar als
-# Himmelsobjekt erkennbar ist. Webb und Hubble liefern ohnehin fast nur Himmelsaufnahmen.
-HIMMEL = re.compile(r"\b(nebula|galax\w*|cluster|supernova|comet|planet\w*|jupiter|saturn|mars|"
-                    r"moon|star\w*|stellar|cosmic|milky way|quasar|pulsar|black hole|ngc|messier|"
-                    r"m\d{1,3}|ic ?\d+|orion|andromeda|magellanic|pillars|protostar|aurora)\b", re.I)
-NUR_HIMMEL = ("eso", "noirlab")
+                         r"construction|launch|spectrum|diagram|annotated|sunset|sunrise|"
+                         r"context|constellation|chart|compass|labell?ed|graph|comparison|"
+                         r"location|zoom|scale|field)\b", re.I)
 
 
 def hole(url, versuche=3, grenze=40_000_000):
@@ -154,6 +153,9 @@ def eignung(bild):
     dunkel = sum(1 for r, g, bl in px if max(r, g, bl) < 28) / len(px)
     if dunkel > 0.9:                       # fast nur schwarzer Himmel
         return -1
+    weiss = sum(1 for r, g, bl in px if min(r, g, bl) > 225) / len(px)
+    if weiss > 0.12 or dunkel < 0.04:      # weiße Flächen = Grafik/Karte; gar kein Schwarz = kein Himmel
+        return -1
     # Farbigkeit nach Hasler/Süsstrunk
     rg = [r - g for r, g, bl in px]
     yb = [0.5 * (r + g) - bl for r, g, bl in px]
@@ -238,13 +240,17 @@ def main():
     except Exception as e:
         print(f"apod: nicht lesbar ({e})", file=sys.stderr)
 
-    frisch = [k for k in kandidaten if k["id"] not in verlauf
-              and not KEIN_HIMMEL.search(k["titel"])
-              and (k["herkunft"] not in NUR_HIMMEL or HIMMEL.search(k["titel"]))]
-    # Neueste zuerst; bei gleichem Alter Webb, Hubble und NASA vor ESO und NOIRLab
-    frisch.sort(key=lambda k: (k["datum"], k["herkunft"] not in NUR_HIMMEL), reverse=True)
+    gesehen, frisch = set(), []
+    for k in kandidaten:
+        if k["id"] in verlauf or k["id"] in gesehen or KEIN_HIMMEL.search(k["titel"]):
+            continue
+        if k["herkunft"] != "apod" and not HAUPTBILD.search(k["id"]):
+            continue
+        gesehen.add(k["id"])
+        frisch.append(k)
+    frisch.sort(key=lambda k: k["datum"], reverse=True)   # Neueste zuerst
     # Reserve ans Ende: Archivbilder, falls die Feeds nichts Neues (oder gar nichts) liefern
-    frisch += [k for k in aus_archiv(rng) if k["id"] not in verlauf]
+    frisch += [k for k in aus_archiv(rng, 10) if k["id"] not in verlauf]
 
     paar = []
     for k in frisch:
