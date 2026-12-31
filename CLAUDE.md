@@ -4,6 +4,10 @@
 > steht nicht mehr im Vogelbild (`SPRUCH_IM_BILD = False` in `vogel/vogel.py`). Der Vogel kommt
 > einmal täglich um 3 Uhr: eine kleine geplante Claude-Aufgabe (Haiku) stößt den Workflow an;
 > der GitHub-Zeitplan holt ihn nach, falls der Anstoß ausfällt.
+>
+> **Abendbild (`astro/`):** Ab 17 Uhr ersetzt ein zweiter Workflow (`astro.yml`) das Vogelbild unter
+> derselben Adresse (`vogel/vogel.png`) durch zwei Astronomie-Aufnahmen (ESA/Webb, ESA/Hubble, CC BY 4.0;
+> NASA APOD nur ohne Copyright-Vermerk). Angestoßen um 17 Uhr von derselben Claude-Aufgabe.
 
 Erzeugt 2× täglich (3:00 und 15:00 Uhr Europe/Berlin) einen trocken-frechen norddeutschen
 Wetterspruch für Bremen, Östliche Vorstadt. Ergebnis ist `spruch.json`; die GitHub Action in
