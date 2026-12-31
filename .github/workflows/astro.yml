@@ -1,0 +1,58 @@
+name: Astro-Abendbild
+
+on:
+  schedule:
+    # Einmal täglich ab 17 Uhr Berliner Zeit zwei Astronomie-Bilder. Normalerweise stößt eine
+    # kleine geplante Claude-Aufgabe den Lauf pünktlich an; dieser Zeitplan holt ihn nach,
+    # falls das ausfällt (GitHub führt geplante Läufe unzuverlässig aus).
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vogel
+  cancel-in-progress: false
+
+jobs:
+  astro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zeitfenster prüfen
+        id: fenster
+        run: |
+          stunde=$(TZ=Europe/Berlin date '+%H')
+          heute=$(TZ=Europe/Berlin date '+%Y-%m-%d')
+          letzter=$(jq -r '.astro_am // ""' astro/astro.json 2>/dev/null || true)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "los=true" >> "$GITHUB_OUTPUT"
+          elif [ "$stunde" -ge 17 ] && [ "$letzter" != "$heute" ]; then
+            echo "Heute ($heute) noch kein Abendbild – jetzt erzeugen."
+            echo "los=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nichts zu tun (Berlin $stunde Uhr, letztes Abendbild am $letzter)."
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.fenster.outputs.los == 'true'
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.3.0
+        if: steps.fenster.outputs.los == 'true'
+      - name: Bilder holen und Seite setzen
+        if: steps.fenster.outputs.los == 'true'
+        run: python astro/astro.py
+      - name: Committen und pushen
+        if: steps.fenster.outputs.los == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add astro/astro.png astro/astro.json vogel/vogel.png
+          git diff --cached --quiet && exit 0
+          git commit -m "Astro $(TZ=Europe/Berlin date '+%d.%m. %H:%M')"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

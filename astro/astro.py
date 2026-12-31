@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Abendbild fürs E-Ink-Display: zwei Astronomie-Aufnahmen übereinander (480×800, dunkel).
+
+Quellen (alle ohne Schlüssel, Bilder frei verwendbar mit Quellenangabe):
+  - ESA/Webb, ESA/Hubble, ESO, NOIRLab: Bild-Feeds derselben Technik (RSS, das Bild steckt
+    als 1280-px-JPEG in der Anlage), Lizenz CC BY 4.0
+  - NASA „Astronomy Picture of the Day“ über die neue Schnittstelle auf science.nasa.gov –
+    nur Tage ohne Copyright-Vermerk (viele APOD-Bilder gehören Astrofotografen)
+  - Reserve: zufälliges Hubble-„Picture of the Week“ aus dem Archiv 2011–2025
+
+Auswahl: oben das neueste noch nicht gezeigte Bild, unten ein zweites aus einer anderen
+Quelle. Gezeigte Bilder merkt sich astro.json, damit sich wochenlang nichts wiederholt.
+Ergebnis: astro/astro.png und – damit das Display nichts umstellen muss – vogel/vogel.png.
+
+Aufruf: python3 astro/astro.py
+"""
+import io
+import json
+import random
+import re
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from email.utils import parsedate_to_datetime
+from html import unescape
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
+
+HIER = Path(__file__).resolve().parent
+WURZEL = HIER.parent
+FONTS = WURZEL / "vogel" / "fonts"
+INFO = HIER / "astro.json"
+TZ = ZoneInfo("Europe/Berlin")
+UA = "VogelLexikon/1.0 (https://github.com/Elitepole92/WetterdienstClaude)"
+
+BREITE, HOEHE = 480, 800
+BILD = (436, 318)                     # Größe eines Bildfelds
+HELL, GOLD = (244, 234, 211), (201, 184, 120)
+VERLAUF_LAENGE = 120                  # so viele gezeigte Bilder merken (2 pro Tag)
+
+FEEDS = [
+    # (Kürzel, Quellenangabe, Feed-URL)
+    ("webb", "ESA/Webb", "https://esawebb.org/images/feed/"),
+    ("hubble", "ESA/Hubble", "https://esahubble.org/images/feed/"),
+    ("eso", "ESO", "https://www.eso.org/public/images/potw/feed/"),
+    ("noirlab", "NOIRLab", "https://noirlab.edu/public/images/feed/"),
+]
+APOD = "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=8"
+HUBBLE_ARCHIV = "https://cdn.esahubble.org/archives/images/screen/{id}.jpg"
+# Motive, die keine Himmelsaufnahme sind (Gebäude, Personen, Grafiken) – grob am Titel erkannt
+KEIN_HIMMEL = re.compile(r"\b(telescope|observatory|dome|antenna|staff|team|visit|ceremony|"
+                         r"artist|illustration|impression|logo|infographic|poster|mirror|"
+                         r"construction|launch|spectrum|diagram|annotated|sunset|sunrise)\b", re.I)
+
+
+def hole(url, versuche=3, grenze=40_000_000):
+    """Lädt eine URL; wiederholt bei 429/5xx mit Pause."""
+    for i in range(versuche):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                daten = r.read(grenze + 1)
+                if len(daten) > grenze:
+                    raise ValueError("Datei zu groß")
+                return daten
+        except Exception as e:
+            code = getattr(e, "code", None)
+            print(f"  {url[:90]} → {e}", file=sys.stderr)
+            if code not in (429, 500, 502, 503, 504, None) or i == versuche - 1:
+                raise
+            time.sleep(6 * (i + 1))
+
+
+def text(s):
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+def aus_feed(kuerzel, quelle, url):
+    """Einträge eines Bild-Feeds: Titel, Datum, Bild-URL (Anlage), Kennung."""
+    wurzel = ET.fromstring(hole(url))
+    eintraege = []
+    for item in wurzel.iter("item"):
+        anlage = item.find("enclosure")
+        bild = anlage.get("url") if anlage is not None else None
+        titel = text(item.findtext("title"))
+        if not bild or not re.search(r"\.(jpe?g|png)(\?|$)", bild, re.I):
+            continue
+        try:
+            datum = parsedate_to_datetime(item.findtext("pubDate")).date().isoformat()
+        except Exception:
+            datum = ""
+        kennung = f"{kuerzel}:{bild.rsplit('/', 1)[-1].rsplit('.', 1)[0]}"
+        eintraege.append({"id": kennung, "titel": titel, "datum": datum, "bild": bild,
+                          "quelle": quelle, "herkunft": kuerzel})
+    return eintraege
+
+
+def aus_apod():
+    """Neueste NASA-Bilder des Tages – nur Fotos ohne Copyright-Vermerk."""
+    eintraege = []
+    for e in json.loads(hole(APOD)):
+        if e.get("media_type") != "image" or text(e.get("copyright")) or not e.get("hdurl"):
+            continue
+        bild = re.sub(r"([?&])w=\d+", r"\g<1>w=1400", e["hdurl"])
+        bild = re.sub(r"([?&])h=\d+", r"\g<1>h=1400", bild)
+        eintraege.append({"id": f"apod:{e.get('date')}", "titel": text(e.get("title")),
+                          "datum": str(e.get("date", "")), "bild": bild,
+                          "quelle": "NASA APOD", "herkunft": "apod"})
+    return eintraege
+
+
+def aus_archiv(rng, anzahl=6):
+    """Zufällige Hubble-Bilder der Woche (Archiv 2011–2025) als Reserve."""
+    eintraege = []
+    for _ in range(anzahl):
+        kennung = f"potw{rng.randint(11, 25):02d}{rng.randint(1, 52):02d}a"
+        eintraege.append({"id": f"hubble:{kennung}", "titel": "", "datum": "",
+                          "bild": HUBBLE_ARCHIV.format(id=kennung),
+                          "quelle": "ESA/Hubble", "herkunft": "hubble",
+                          "json": f"https://esahubble.org/images/{kennung}/api/json/"})
+    return eintraege
+
+
+def lade_bild(eintrag):
+    bild = Image.open(io.BytesIO(hole(eintrag["bild"]))).convert("RGB")
+    if eintrag.get("json") and not eintrag["titel"]:
+        try:
+            eintrag["titel"] = text(json.loads(hole(eintrag["json"], versuche=1)).get("Title"))
+        except Exception:
+            eintrag["titel"] = "Hubble: Bild der Woche"
+    return bild
+
+
+def eignung(bild):
+    """Grobe Bewertung fürs E-Ink: Querformat, nicht fast leer, farbig, kontrastreich."""
+    b, h = bild.size
+    if b < 700 or h < 500:
+        return -1
+    klein = bild.resize((96, 70)).convert("RGB")
+    px = list(klein.getdata())
+    dunkel = sum(1 for r, g, bl in px if max(r, g, bl) < 28) / len(px)
+    if dunkel > 0.9:                       # fast nur schwarzer Himmel
+        return -1
+    # Farbigkeit nach Hasler/Süsstrunk
+    rg = [r - g for r, g, bl in px]
+    yb = [0.5 * (r + g) - bl for r, g, bl in px]
+    def streu(v):
+        m = sum(v) / len(v)
+        return (sum((x - m) ** 2 for x in v) / len(v)) ** 0.5, m
+    (s1, m1), (s2, m2) = streu(rg), streu(yb)
+    farbe = (s1 ** 2 + s2 ** 2) ** 0.5 + 0.3 * (m1 ** 2 + m2 ** 2) ** 0.5
+    format_ = 1 - min(1, abs(b / h - BILD[0] / BILD[1]) / 1.2)   # nah am Bildfeld = wenig Beschnitt
+    return farbe / 60 + format_ + (0.3 if 0.2 < dunkel < 0.7 else 0)
+
+
+def aufbereiten(bild):
+    """Auf das Bildfeld zuschneiden; Himmel auf echtes Schwarz ziehen, Farben kräftigen."""
+    b = ImageOps.fit(bild, BILD, Image.LANCZOS, centering=(0.5, 0.5))
+    b = b.point(lambda v: 0 if v < 14 else min(255, int((v - 14) * 255 / 232)))
+    b = ImageEnhance.Contrast(b).enhance(1.12)
+    return ImageEnhance.Color(b).enhance(1.25)
+
+
+def schrift(art, groesse):
+    datei = {"n": "IMFeENrm28P.ttf", "k": "IMFeENit28P.ttf"}[art]
+    return ImageFont.truetype(str(FONTS / datei), groesse)
+
+
+def kuerze(d, s, font, breite):
+    if d.textlength(s, font=font) <= breite:
+        return s
+    while s and d.textlength(s + "…", font=font) > breite:
+        s = s[:-1].rstrip(" ,:;–-")
+    return s + "…"
+
+
+def seite(paar):
+    """Zwei Bilder übereinander auf schwarzem Grund, darunter jeweils Titel und Quelle."""
+    img = Image.new("RGB", (BREITE, HOEHE), (0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((4, 4, BREITE - 5, HOEHE - 5), outline=HELL, width=3)
+    d.rectangle((10, 10, BREITE - 11, HOEHE - 11), outline=HELL, width=1)
+    x0, x1, y = 22, BREITE - 22, 22
+    f_titel, f_quelle = schrift("n", 24), schrift("k", 17)
+    for i, (eintrag, bild) in enumerate(paar):
+        img.paste(aufbereiten(bild), (x0, y))
+        d.rectangle((x0 - 1, y - 1, x1, y + BILD[1]), outline=GOLD, width=1)
+        grund = y + BILD[1] + 29
+        quelle = kuerze(d, eintrag["quelle"], f_quelle, 120)
+        b_quelle = d.textlength(quelle, font=f_quelle)
+        titel = kuerze(d, eintrag["titel"] or "Ohne Titel", f_titel, x1 - x0 - b_quelle - 14)
+        d.text((x0, grund), titel, font=f_titel, fill=HELL, anchor="ls")
+        d.text((x1, grund), quelle, font=f_quelle, fill=GOLD, anchor="rs")
+        y += BILD[1] + 44
+        if i == 0:                         # Zierlinie mit kleinem Stern zwischen den Bildern
+            xm, ym = BREITE // 2, y + 2
+            d.line((150, ym, xm - 12, ym), fill=GOLD, width=1)
+            d.line((xm + 12, ym, 330, ym), fill=GOLD, width=1)
+            r = 6
+            d.polygon([(xm, ym - r), (xm + r * .28, ym - r * .28), (xm + r, ym),
+                       (xm + r * .28, ym + r * .28), (xm, ym + r), (xm - r * .28, ym + r * .28),
+                       (xm - r, ym), (xm - r * .28, ym - r * .28)], fill=GOLD)
+            y += 18
+    return img
+
+
+def main():
+    jetzt = datetime.now(TZ)
+    info = json.loads(INFO.read_text("utf-8")) if INFO.exists() else {}
+    verlauf = info.get("verlauf", [])
+    rng = random.Random()
+
+    kandidaten = []
+    for kuerzel, quelle, url in FEEDS:
+        try:
+            neu = aus_feed(kuerzel, quelle, url)
+            print(f"{kuerzel}: {len(neu)} Einträge")
+            kandidaten += neu
+        except Exception as e:
+            print(f"{kuerzel}: Feed nicht lesbar ({e})", file=sys.stderr)
+    try:
+        neu = aus_apod()
+        print(f"apod: {len(neu)} freie Einträge")
+        kandidaten += neu
+    except Exception as e:
+        print(f"apod: nicht lesbar ({e})", file=sys.stderr)
+
+    frisch = [k for k in kandidaten if k["id"] not in verlauf
+              and not KEIN_HIMMEL.search(k["titel"])]
+    frisch.sort(key=lambda k: k["datum"], reverse=True)
+    # Reserve ans Ende: Archivbilder, falls die Feeds nichts Neues (oder gar nichts) liefern
+    frisch += [k for k in aus_archiv(rng) if k["id"] not in verlauf]
+
+    paar = []
+    for k in frisch:
+        if len(paar) == 2:
+            break
+        if paar and k["herkunft"] == paar[0][0]["herkunft"] and \
+                any(x["herkunft"] != k["herkunft"] for x in frisch[frisch.index(k):]):
+            continue                       # zweites Bild möglichst aus anderer Quelle
+        try:
+            bild = lade_bild(k)
+        except Exception as e:
+            print(f"  übersprungen: {k['id']} ({e})", file=sys.stderr)
+            continue
+        wert = eignung(bild)
+        print(f"  {k['id']}: Eignung {wert:.2f} – {k['titel'][:60]}")
+        if wert < 0.6:
+            continue
+        paar.append((k, bild))
+    if len(paar) < 2:
+        sys.exit("Keine zwei geeigneten Bilder gefunden – altes Bild bleibt stehen.")
+
+    bild = seite(paar)
+    bild.save(HIER / "astro.png", optimize=True)
+    bild.save(WURZEL / "vogel" / "vogel.png", optimize=True)   # dieselbe Adresse wie morgens der Vogel
+    info = {
+        "bilder": [{k: e[k] for k in ("id", "titel", "datum", "quelle", "bild")} for e, _ in paar],
+        "stand": jetzt.strftime("%d.%m. %H:%M Uhr"),
+        "astro_am": jetzt.date().isoformat(),
+        "verlauf": ([e["id"] for e, _ in paar] + verlauf)[:VERLAUF_LAENGE],
+    }
+    INFO.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    print(json.dumps(info["bilder"], ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
