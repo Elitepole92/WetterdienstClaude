@@ -1,23 +1,25 @@
 {
   "bilder": [
     {
-      "id": "webb:weic2623b",
-      "titel": "Hebe's Stars in Context",
+      "id": "webb:potm2612a",
+      "titel": "Bringing hidden stars to light",
       "datum": "2026-12-18",
       "quelle": "ESA/Webb",
-      "bild": "https://cdn.esawebb.org/archives/images/screen/weic2623b.jpg"
+      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2612a.jpg"
     },
     {
-      "id": "eso:eso2616e",
-      "titel": "The star DESI 1917 in the constellation Pisces",
-      "datum": "2026-12-18",
-      "quelle": "ESO",
-      "bild": "https://cdn.eso.org/images/screen/eso2616e.jpg"
+      "id": "hubble:potm2609",
+      "titel": "Galaxies in a cosmic house of mirrors",
+      "datum": "2026-12-17",
+      "quelle": "ESA/Hubble",
+      "bild": "https://cdn.esahubble.org/archives/images/screen/potm2609.jpg"
     }
   ],
-  "stand": "31.12. 10:32 Uhr",
+  "stand": "31.12. 10:33 Uhr",
   "astro_am": "2026-12-31",
   "verlauf": [
+    "webb:potm2612a",
+    "hubble:potm2609",
     "webb:weic2623b",
     "eso:eso2616e",
     "noirlab:iotw2652a",
