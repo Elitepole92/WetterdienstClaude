@@ -1,23 +1,25 @@
 {
   "bilder": [
     {
-      "id": "webb:potm2612a",
-      "titel": "Bringing hidden stars to light",
-      "datum": "2026-12-18",
-      "quelle": "ESA/Webb",
-      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2612a.jpg"
+      "id": "hubble:potm2612a",
+      "titel": "The darker side of star formation",
+      "datum": "2026-12-15",
+      "quelle": "ESA/Hubble",
+      "bild": "https://cdn.esahubble.org/archives/images/screen/potm2612a.jpg"
     },
     {
-      "id": "hubble:potm2609",
-      "titel": "Galaxies in a cosmic house of mirrors",
-      "datum": "2026-12-17",
-      "quelle": "ESA/Hubble",
-      "bild": "https://cdn.esahubble.org/archives/images/screen/potm2609.jpg"
+      "id": "webb:potm2611b",
+      "titel": "Planetary nebula in the Carina Nebula",
+      "datum": "2026-12-03",
+      "quelle": "ESA/Webb",
+      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2611b.jpg"
     }
   ],
-  "stand": "31.12. 10:33 Uhr",
+  "stand": "31.12. 18:00 Uhr",
   "astro_am": "2026-12-31",
   "verlauf": [
+    "hubble:potm2612a",
+    "webb:potm2611b",
     "webb:potm2612a",
     "hubble:potm2609",
     "webb:weic2623b",
