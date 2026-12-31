@@ -38,7 +38,7 @@ TZ = ZoneInfo("Europe/Berlin")
 UA = "VogelLexikon/1.0 (https://github.com/Elitepole92/WetterdienstClaude)"
 
 BREITE, HOEHE = 480, 800
-BILD = (436, 318)                     # Größe eines Bildfelds
+BILD = (436, 310)                     # Größe eines Bildfelds
 HELL, GOLD = (244, 234, 211), (201, 184, 120)
 VERLAUF_LAENGE = 120                  # so viele gezeigte Bilder merken (2 pro Tag)
 
@@ -181,12 +181,62 @@ def schrift(art, groesse):
     return ImageFont.truetype(str(FONTS / datei), groesse)
 
 
+BINDEWOERTER = {"in", "of", "the", "a", "an", "and", "or", "at", "on", "to", "for", "with",
+                "from", "by", "as", "its", "their", "into", "around", "near", "within", "amid",
+                "among", "behind", "beyond", "through", "over", "under", "between"}
+
+
 def kuerze(d, s, font, breite):
+    """Quellenangabe: notfalls hart kürzen."""
     if d.textlength(s, font=font) <= breite:
         return s
     while s and d.textlength(s + "…", font=font) > breite:
         s = s[:-1].rstrip(" ,:;–-")
     return s + "…"
+
+
+def _umbruch(d, woerter, font, breite):
+    """Wörter auf höchstens zwei Zeilen verteilen; None, wenn es nicht passt. Die erste
+    Zeile endet möglichst nicht auf einem Bindewort."""
+    for n in range(len(woerter) - 1, 0, -1):
+        z1, z2 = " ".join(woerter[:n]), " ".join(woerter[n:])
+        if d.textlength(z1, font=font) <= breite and d.textlength(z2, font=font) <= breite:
+            if woerter[n - 1].lower() in BINDEWOERTER and n > 1:
+                a1, a2 = " ".join(woerter[:n - 1]), " ".join(woerter[n - 1:])
+                if d.textlength(a2, font=font) <= breite:
+                    return [a1, a2]
+            return [z1, z2]
+    return None
+
+
+def titel_passend(d, titel, breite):
+    """Titel so setzen, dass er ganz lesbar bleibt: erst Klammerzusätze weg, dann kleinere
+    Schrift, dann zwei Zeilen. Reicht auch das nicht, endet er an einer Sinngrenze (vor
+    „of“, „in“, „and“ …, nach Doppelpunkt oder Komma) – nie mitten im Wort.
+    Rückgabe: (Zeilen, Schrift)."""
+    t = re.sub(r"\s*\([^)]*\)", "", titel).strip() or titel
+    for groesse in (24, 22):
+        f = schrift("n", groesse)
+        if d.textlength(t, font=f) <= breite:
+            return [t], f
+    f = schrift("n", 19)
+    woerter = t.split()
+    zeilen = _umbruch(d, woerter, f, breite)
+    if zeilen:
+        return zeilen, f
+    # zu lang für zwei Zeilen: an Sinngrenzen kürzen, bis es passt
+    for n in range(len(woerter) - 1, 1, -1):
+        if woerter[n].lower().strip(",") in BINDEWOERTER or woerter[n - 1][-1] in ",:;–—":
+            teil = woerter[:n]
+            while teil and teil[-1].lower().strip(",") in BINDEWOERTER:
+                teil.pop()
+            teil[-1] = teil[-1].rstrip(",:;–—")
+            zeilen = _umbruch(d, teil, f, breite) if len(teil) > 1 else None
+            if zeilen:
+                return zeilen, f
+    while len(woerter) > 2 and not _umbruch(d, woerter, f, breite):
+        woerter.pop()
+    return _umbruch(d, woerter, f, breite) or [woerter[0]], f
 
 
 def seite(paar):
@@ -196,26 +246,30 @@ def seite(paar):
     d.rectangle((4, 4, BREITE - 5, HOEHE - 5), outline=HELL, width=3)
     d.rectangle((10, 10, BREITE - 11, HOEHE - 11), outline=HELL, width=1)
     x0, x1, y = 22, BREITE - 22, 22
-    f_titel, f_quelle = schrift("n", 24), schrift("k", 17)
+    f_quelle = schrift("k", 17)
     for i, (eintrag, bild) in enumerate(paar):
         img.paste(aufbereiten(bild), (x0, y))
         d.rectangle((x0 - 1, y - 1, x1, y + BILD[1]), outline=GOLD, width=1)
-        grund = y + BILD[1] + 29
+        grund = y + BILD[1] + 30
         quelle = kuerze(d, eintrag["quelle"], f_quelle, 120)
         b_quelle = d.textlength(quelle, font=f_quelle)
-        titel = kuerze(d, eintrag["titel"] or "Ohne Titel", f_titel, x1 - x0 - b_quelle - 14)
-        d.text((x0, grund), titel, font=f_titel, fill=HELL, anchor="ls")
+        zeilen, f_t = titel_passend(d, eintrag["titel"] or "Ohne Titel", x1 - x0 - b_quelle - 14)
+        if len(zeilen) == 1:
+            d.text((x0, grund), zeilen[0], font=f_t, fill=HELL, anchor="ls")
+        else:
+            d.text((x0, grund - 9), zeilen[0], font=f_t, fill=HELL, anchor="ls")
+            d.text((x0, grund + 12), zeilen[1], font=f_t, fill=HELL, anchor="ls")
         d.text((x1, grund), quelle, font=f_quelle, fill=GOLD, anchor="rs")
-        y += BILD[1] + 44
+        y += BILD[1] + 54
         if i == 0:                         # Zierlinie mit kleinem Stern zwischen den Bildern
-            xm, ym = BREITE // 2, y + 2
+            xm, ym = BREITE // 2, y + 5
             d.line((150, ym, xm - 12, ym), fill=GOLD, width=1)
             d.line((xm + 12, ym, 330, ym), fill=GOLD, width=1)
             r = 6
             d.polygon([(xm, ym - r), (xm + r * .28, ym - r * .28), (xm + r, ym),
                        (xm + r * .28, ym + r * .28), (xm, ym + r), (xm - r * .28, ym + r * .28),
                        (xm - r, ym), (xm - r * .28, ym - r * .28)], fill=GOLD)
-            y += 18
+            y += 14
     return img
 
 
