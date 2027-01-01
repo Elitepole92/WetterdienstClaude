@@ -1,23 +1,25 @@
 {
   "bilder": [
     {
-      "id": "webb:potm2610b",
-      "titel": "N159 (wide view)",
-      "datum": "2026-10-22",
+      "id": "webb:potm2604a",
+      "titel": "A beacon of light in swirls of dust",
+      "datum": "2026-05-07",
       "quelle": "ESA/Webb",
-      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2610b.jpg"
+      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2604a.jpg"
     },
     {
-      "id": "hubble:potm2609a",
-      "titel": "A galaxy spinning out of sync",
-      "datum": "2026-09-18",
+      "id": "hubble:potw2027a",
+      "titel": "b'The Sculpted Galaxy'",
+      "datum": "",
       "quelle": "ESA/Hubble",
-      "bild": "https://cdn.esahubble.org/archives/images/screen/potm2609a.jpg"
+      "bild": "https://cdn.esahubble.org/archives/images/screen/potw2027a.jpg"
     }
   ],
-  "stand": "01.01. 17:07 Uhr",
+  "stand": "01.01. 21:47 Uhr",
   "astro_am": "2027-01-01",
   "verlauf": [
+    "webb:potm2604a",
+    "hubble:potw2027a",
     "webb:potm2610b",
     "hubble:potm2609a",
     "hubble:potm2611a",
