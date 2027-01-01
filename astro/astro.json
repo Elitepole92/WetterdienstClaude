@@ -1,23 +1,25 @@
 {
   "bilder": [
     {
-      "id": "webb:potm2604a",
-      "titel": "A beacon of light in swirls of dust",
-      "datum": "2026-05-07",
+      "id": "webb:potm2612c",
+      "titel": "NGC 602 MIRI (crop)",
+      "datum": "2026-12-18",
       "quelle": "ESA/Webb",
-      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2604a.jpg"
+      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2612c.jpg"
     },
     {
-      "id": "hubble:potw2027a",
-      "titel": "b'The Sculpted Galaxy'",
-      "datum": "",
+      "id": "hubble:heic2614a",
+      "titel": "Cat’s Head Nebula (Hubble WFC3, Webb NIRCam, and Webb MIRI images)",
+      "datum": "2026-10-29",
       "quelle": "ESA/Hubble",
-      "bild": "https://cdn.esahubble.org/archives/images/screen/potw2027a.jpg"
+      "bild": "https://cdn.esahubble.org/archives/images/screen/heic2614a.jpg"
     }
   ],
-  "stand": "01.01. 21:47 Uhr",
+  "stand": "01.01. 21:48 Uhr",
   "astro_am": "2027-01-01",
   "verlauf": [
+    "webb:potm2612c",
+    "hubble:heic2614a",
     "webb:potm2604a",
     "hubble:potw2027a",
     "webb:potm2610b",
