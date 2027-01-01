@@ -42,7 +42,7 @@ BILD = (436, 310)                     # Größe eines Bildfelds
 # Papiergrund wie beim Vogelbild: ohne Beleuchtung deutlich kontrastreicher als Schwarz
 PAPIER, TINTE, SEPIA = (244, 234, 211), (28, 22, 16), (92, 64, 40)
 GAMMA = 0.62                          # Mitteltöne der Aufnahmen anheben (E-Ink zeigt Dunkles zu dunkel)
-MIN_HELL = 0.10                       # so viel Bildfläche muss mindestens leuchten
+MIN_HELL = 0.15                       # so viel Bildfläche muss mindestens leuchten
 VERLAUF_LAENGE = 120                  # so viele gezeigte Bilder merken (2 pro Tag)
 
 FEEDS = [
@@ -84,6 +84,14 @@ def hole(url, versuche=3, grenze=40_000_000):
 
 
 def text(s):
+    s = str(s or "")
+    m = re.fullmatch(r"b(['\"])(.*)\1", s, re.S)        # manche Archiv-Titel kommen als b'…'
+    if m:
+        try:
+            s = m.group(2).encode("latin-1", "backslashreplace").decode("unicode_escape") \
+                 .encode("latin-1").decode("utf-8")
+        except Exception:
+            s = m.group(2)
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
@@ -146,22 +154,26 @@ def lade_bild(eintrag):
     return bild
 
 
-def eignung(bild):
-    """Grobe Bewertung fürs E-Ink: Querformat, nicht fast leer, farbig, kontrastreich."""
+def eignung(bild, warum=None):
+    """Grobe Bewertung fürs E-Ink: genug leuchtende Fläche, farbig, passendes Format.
+    -1 = ungeeignet; der Grund landet in der Liste `warum`."""
+    def nein(grund):
+        if warum is not None:
+            warum.append(grund)
+        return -1
     b, h = bild.size
     if b < 700 or h < 500:
-        return -1
+        return nein("zu klein")
     klein = bild.resize((96, 70)).convert("RGB")
     px = list(klein.getdata())
     dunkel = sum(1 for r, g, bl in px if max(r, g, bl) < 28) / len(px)
-    if dunkel > 0.9:                       # fast nur schwarzer Himmel
-        return -1
     weiss = sum(1 for r, g, bl in px if min(r, g, bl) > 225) / len(px)
-    if weiss > 0.12 or dunkel < 0.04:      # weiße Flächen = Grafik/Karte; gar kein Schwarz = kein Himmel
-        return -1
-    hell = sum(1 for r, g, bl in px if max(r, g, bl) > 110) / len(px)
-    if hell < MIN_HELL:                    # zu wenig leuchtende Fläche: säuft auf dem E-Ink ab
-        return -1
+    if weiss > 0.12:                       # weiße Flächen = Grafik oder Karte
+        return nein(f"Grafik ({weiss:.0%} weiß)")
+    # leuchtende Fläche: was nach dem Aufhellen (GAMMA) deutlich über dem Himmel liegt
+    hell = sum(1 for r, g, bl in px if max(r, g, bl) > 64) / len(px)
+    if hell < MIN_HELL:                    # säuft auf dem E-Ink ab
+        return nein(f"zu dunkel ({hell:.0%} leuchtend)")
     # Farbigkeit nach Hasler/Süsstrunk
     rg = [r - g for r, g, bl in px]
     yb = [0.5 * (r + g) - bl for r, g, bl in px]
@@ -171,7 +183,7 @@ def eignung(bild):
     (s1, m1), (s2, m2) = streu(rg), streu(yb)
     farbe = (s1 ** 2 + s2 ** 2) ** 0.5 + 0.3 * (m1 ** 2 + m2 ** 2) ** 0.5
     format_ = 1 - min(1, abs(b / h - BILD[0] / BILD[1]) / 1.2)   # nah am Bildfeld = wenig Beschnitt
-    return farbe / 60 + format_ + min(1.0, hell * 2)
+    return farbe / 60 + format_ + min(1.0, hell * 1.5)
 
 
 def aufbereiten(bild):
@@ -327,8 +339,9 @@ def main():
             except Exception as e:
                 print(f"  übersprungen: {k['id']} ({e})", file=sys.stderr)
                 continue
-            wert = eignung(bild)
-            print(f"  {k['id']}: Eignung {wert:.2f} – {k['titel'][:60]}")
+            warum = []
+            wert = eignung(bild, warum)
+            print(f"  {k['id']}: Eignung {wert:.2f} {' '.join(warum)} – {k['titel'][:60]}")
             if wert >= 0.6:
                 auswahl.append((wert, k, bild))
         if auswahl:
