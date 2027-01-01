@@ -39,7 +39,10 @@ UA = "VogelLexikon/1.0 (https://github.com/Elitepole92/WetterdienstClaude)"
 
 BREITE, HOEHE = 480, 800
 BILD = (436, 310)                     # Größe eines Bildfelds
-HELL, GOLD = (244, 234, 211), (201, 184, 120)
+# Papiergrund wie beim Vogelbild: ohne Beleuchtung deutlich kontrastreicher als Schwarz
+PAPIER, TINTE, SEPIA = (244, 234, 211), (28, 22, 16), (92, 64, 40)
+GAMMA = 0.62                          # Mitteltöne der Aufnahmen anheben (E-Ink zeigt Dunkles zu dunkel)
+MIN_HELL = 0.10                       # so viel Bildfläche muss mindestens leuchten
 VERLAUF_LAENGE = 120                  # so viele gezeigte Bilder merken (2 pro Tag)
 
 FEEDS = [
@@ -156,6 +159,9 @@ def eignung(bild):
     weiss = sum(1 for r, g, bl in px if min(r, g, bl) > 225) / len(px)
     if weiss > 0.12 or dunkel < 0.04:      # weiße Flächen = Grafik/Karte; gar kein Schwarz = kein Himmel
         return -1
+    hell = sum(1 for r, g, bl in px if max(r, g, bl) > 110) / len(px)
+    if hell < MIN_HELL:                    # zu wenig leuchtende Fläche: säuft auf dem E-Ink ab
+        return -1
     # Farbigkeit nach Hasler/Süsstrunk
     rg = [r - g for r, g, bl in px]
     yb = [0.5 * (r + g) - bl for r, g, bl in px]
@@ -165,15 +171,16 @@ def eignung(bild):
     (s1, m1), (s2, m2) = streu(rg), streu(yb)
     farbe = (s1 ** 2 + s2 ** 2) ** 0.5 + 0.3 * (m1 ** 2 + m2 ** 2) ** 0.5
     format_ = 1 - min(1, abs(b / h - BILD[0] / BILD[1]) / 1.2)   # nah am Bildfeld = wenig Beschnitt
-    return farbe / 60 + format_ + (0.3 if 0.2 < dunkel < 0.7 else 0)
+    return farbe / 60 + format_ + min(1.0, hell * 2)
 
 
 def aufbereiten(bild):
-    """Auf das Bildfeld zuschneiden; Himmel auf echtes Schwarz ziehen, Farben kräftigen."""
+    """Auf das Bildfeld zuschneiden; Himmel auf echtes Schwarz ziehen, Mitteltöne aufhellen,
+    Farben kräftigen."""
     b = ImageOps.fit(bild, BILD, Image.LANCZOS, centering=(0.5, 0.5))
     b = b.point(lambda v: 0 if v < 14 else min(255, int((v - 14) * 255 / 232)))
-    b = ImageEnhance.Contrast(b).enhance(1.12)
-    return ImageEnhance.Color(b).enhance(1.25)
+    b = b.point(lambda v: int(255 * (v / 255) ** GAMMA))
+    return ImageEnhance.Color(b).enhance(1.3)
 
 
 def schrift(art, groesse):
@@ -240,35 +247,35 @@ def titel_passend(d, titel, breite):
 
 
 def seite(paar):
-    """Zwei Bilder übereinander auf schwarzem Grund, darunter jeweils Titel und Quelle."""
-    img = Image.new("RGB", (BREITE, HOEHE), (0, 0, 0))
+    """Zwei Bilder übereinander auf Papiergrund, darunter jeweils Titel und Quelle."""
+    img = Image.new("RGB", (BREITE, HOEHE), PAPIER)
     d = ImageDraw.Draw(img)
-    d.rectangle((4, 4, BREITE - 5, HOEHE - 5), outline=HELL, width=3)
-    d.rectangle((10, 10, BREITE - 11, HOEHE - 11), outline=HELL, width=1)
+    d.rectangle((4, 4, BREITE - 5, HOEHE - 5), outline=TINTE, width=3)
+    d.rectangle((10, 10, BREITE - 11, HOEHE - 11), outline=TINTE, width=1)
     x0, x1, y = 22, BREITE - 22, 22
     f_quelle = schrift("k", 17)
     for i, (eintrag, bild) in enumerate(paar):
         img.paste(aufbereiten(bild), (x0, y))
-        d.rectangle((x0 - 1, y - 1, x1, y + BILD[1]), outline=GOLD, width=1)
+        d.rectangle((x0 - 1, y - 1, x1, y + BILD[1]), outline=SEPIA, width=1)
         grund = y + BILD[1] + 30
         quelle = kuerze(d, eintrag["quelle"], f_quelle, 120)
         b_quelle = d.textlength(quelle, font=f_quelle)
         zeilen, f_t = titel_passend(d, eintrag["titel"] or "Ohne Titel", x1 - x0 - b_quelle - 14)
         if len(zeilen) == 1:
-            d.text((x0, grund), zeilen[0], font=f_t, fill=HELL, anchor="ls")
+            d.text((x0, grund), zeilen[0], font=f_t, fill=TINTE, anchor="ls")
         else:
-            d.text((x0, grund - 9), zeilen[0], font=f_t, fill=HELL, anchor="ls")
-            d.text((x0, grund + 12), zeilen[1], font=f_t, fill=HELL, anchor="ls")
-        d.text((x1, grund), quelle, font=f_quelle, fill=GOLD, anchor="rs")
+            d.text((x0, grund - 9), zeilen[0], font=f_t, fill=TINTE, anchor="ls")
+            d.text((x0, grund + 12), zeilen[1], font=f_t, fill=TINTE, anchor="ls")
+        d.text((x1, grund), quelle, font=f_quelle, fill=SEPIA, anchor="rs")
         y += BILD[1] + 54
         if i == 0:                         # Zierlinie mit kleinem Stern zwischen den Bildern
             xm, ym = BREITE // 2, y + 5
-            d.line((150, ym, xm - 12, ym), fill=GOLD, width=1)
-            d.line((xm + 12, ym, 330, ym), fill=GOLD, width=1)
+            d.line((150, ym, xm - 12, ym), fill=SEPIA, width=1)
+            d.line((xm + 12, ym, 330, ym), fill=SEPIA, width=1)
             r = 6
             d.polygon([(xm, ym - r), (xm + r * .28, ym - r * .28), (xm + r, ym),
                        (xm + r * .28, ym + r * .28), (xm, ym + r), (xm - r * .28, ym + r * .28),
-                       (xm - r, ym), (xm - r * .28, ym - r * .28)], fill=GOLD)
+                       (xm - r, ym), (xm - r * .28, ym - r * .28)], fill=SEPIA)
             y += 14
     return img
 
@@ -306,23 +313,29 @@ def main():
     # Reserve ans Ende: Archivbilder, falls die Feeds nichts Neues (oder gar nichts) liefern
     frisch += [k for k in aus_archiv(rng, 10) if k["id"] not in verlauf]
 
-    paar = []
-    for k in frisch:
-        if len(paar) == 2:
-            break
-        if paar and k["herkunft"] == paar[0][0]["herkunft"] and \
-                any(x["herkunft"] != k["herkunft"] for x in frisch[frisch.index(k):]):
-            continue                       # zweites Bild möglichst aus anderer Quelle
-        try:
-            bild = lade_bild(k)
-        except Exception as e:
-            print(f"  übersprungen: {k['id']} ({e})", file=sys.stderr)
-            continue
-        wert = eignung(bild)
-        print(f"  {k['id']}: Eignung {wert:.2f} – {k['titel'][:60]}")
-        if wert < 0.6:
-            continue
-        paar.append((k, bild))
+    # Je Bildfeld bis zu drei Kandidaten laden und den geeignetsten (hell, farbig) nehmen
+    paar, rest = [], list(frisch)
+    while len(paar) < 2 and rest:
+        auswahl = []
+        while rest and len(auswahl) < 3:
+            k = rest.pop(0)
+            if paar and k["herkunft"] == paar[0][0]["herkunft"] and \
+                    any(x["herkunft"] != k["herkunft"] for x in rest):
+                continue                   # zweites Bild möglichst aus anderer Quelle
+            try:
+                bild = lade_bild(k)
+            except Exception as e:
+                print(f"  übersprungen: {k['id']} ({e})", file=sys.stderr)
+                continue
+            wert = eignung(bild)
+            print(f"  {k['id']}: Eignung {wert:.2f} – {k['titel'][:60]}")
+            if wert >= 0.6:
+                auswahl.append((wert, k, bild))
+        if auswahl:
+            wert, k, bild = max(auswahl, key=lambda a: a[0])
+            paar.append((k, bild))
+            # die nicht gewählten bleiben für das nächste Feld bzw. die nächsten Tage im Rennen
+            rest = [x for _, x, _ in auswahl if x is not k] + rest
     if len(paar) < 2:
         sys.exit("Keine zwei geeigneten Bilder gefunden – altes Bild bleibt stehen.")
 
