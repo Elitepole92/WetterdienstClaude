@@ -54,7 +54,7 @@ FEEDS = [
 ]
 # Aus den allgemeinen Feeds nur Hauptbilder: Bild des Monats/der Woche und das jeweils erste
 # Bild einer Pressemitteilung (…a); die weiteren (…b, …c) sind meist Diagramme und Karten
-HAUPTBILD = re.compile(r":(potm\d+[a-z]?|potw\d+[a-z]?|[a-z]+\d{4}a)$")
+HAUPTBILD = re.compile(r":(potm\d+a?|potw\d+a?|[a-z]+\d{4}a)$")
 APOD = "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=8"
 HUBBLE_ARCHIV = "https://cdn.esahubble.org/archives/images/screen/{id}.jpg"
 # Motive, die keine Himmelsaufnahme sind (Gebäude, Personen, Grafiken) – grob am Titel erkannt
@@ -62,7 +62,7 @@ KEIN_HIMMEL = re.compile(r"\b(telescope|observatory|dome|antenna|staff|team|visi
                          r"artist|illustration|impression|logo|infographic|poster|mirror|"
                          r"construction|launch|spectrum|diagram|annotated|sunset|sunrise|"
                          r"context|constellation|chart|compass|labell?ed|graph|comparison|"
-                         r"location|zoom|scale|field)\b", re.I)
+                         r"location|zoom|scale|field|cover|calendar|crop)\b", re.I)
 
 
 def hole(url, versuche=3, grenze=40_000_000):
