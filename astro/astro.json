@@ -1,23 +1,25 @@
 {
   "bilder": [
     {
-      "id": "webb:potm2612c",
-      "titel": "NGC 602 MIRI (crop)",
-      "datum": "2026-12-18",
+      "id": "webb:potm2610a",
+      "titel": "Stars brewing in a nebulous cauldron",
+      "datum": "2026-10-22",
       "quelle": "ESA/Webb",
-      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2612c.jpg"
+      "bild": "https://cdn.esawebb.org/archives/images/screen/potm2610a.jpg"
     },
     {
-      "id": "hubble:heic2614a",
-      "titel": "Cat’s Head Nebula (Hubble WFC3, Webb NIRCam, and Webb MIRI images)",
-      "datum": "2026-10-29",
+      "id": "hubble:potm2608a",
+      "titel": "A superbubble scene",
+      "datum": "2026-09-03",
       "quelle": "ESA/Hubble",
-      "bild": "https://cdn.esahubble.org/archives/images/screen/heic2614a.jpg"
+      "bild": "https://cdn.esahubble.org/archives/images/screen/potm2608a.jpg"
     }
   ],
-  "stand": "01.01. 21:48 Uhr",
-  "astro_am": "2027-01-01",
+  "stand": "02.01. 17:08 Uhr",
+  "astro_am": "2027-01-02",
   "verlauf": [
+    "webb:potm2610a",
+    "hubble:potm2608a",
     "webb:potm2612c",
     "hubble:heic2614a",
     "webb:potm2604a",
