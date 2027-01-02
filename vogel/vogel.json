@@ -1,20 +1,21 @@
 {
-  "deutsch": "Eichelhäher",
-  "latein": "Garrulus glandarius",
-  "zuletzt": "2026-12-31",
-  "tafel": "File:Coloured figures of the birds of the British Islands - issued by Lord Lilford (8291309788).jpg",
-  "tafel_seite": "https://commons.wikimedia.org/wiki/File:Coloured_figures_of_the_birds_of_the_British_Islands_-_issued_by_Lord_Lilford_(8291309788).jpg",
+  "deutsch": "Buntspecht",
+  "latein": "Dendrocopos major",
+  "zuletzt": "2026-12-27",
+  "tafel": "File:British birds (1915) (19795674093).jpg",
+  "tafel_seite": "https://commons.wikimedia.org/wiki/File:British_birds_(1915)_(19795674093).jpg",
   "bewertung": {
-    "detail": 0.319,
-    "farbe": 0.776,
-    "fuellung": 0.467,
-    "gesamt": 20.84,
+    "detail": 0.279,
+    "farbe": 0.608,
+    "fuellung": 0.726,
+    "gesamt": 21.18,
     "inseln": 1
   },
-  "stand": "01.01. 03:03 Uhr",
-  "vogel_am": "2027-01-01",
-  "slot": "2027-01-01 03",
+  "stand": "02.01. 03:03 Uhr",
+  "vogel_am": "2027-01-02",
+  "slot": "2027-01-02 03",
   "verlauf": [
+    "Dendrocopos major",
     "Garrulus glandarius",
     "Falco tinnunculus",
     "Aythya fuligula",
@@ -33,7 +34,6 @@
     "Gallinula chloropus",
     "Anas platyrhynchos",
     "Corvus corone",
-    "Turdus pilaris",
-    "Erithacus rubecula"
+    "Turdus pilaris"
   ]
 }
